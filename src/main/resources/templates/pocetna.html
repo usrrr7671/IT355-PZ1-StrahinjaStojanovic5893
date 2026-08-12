@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Početna', 'pocetna', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje">
+        <p class="zaglavlje__nadnaslov"
+           th:text="|${#temporals.format(festival.pocetak, 'd.')}–${#temporals.format(festival.kraj, 'd. MMMM yyyy.')} · ${statistika.bina} bine · ${statistika.bendova} bendova|">
+            4–6. septembar 2026.
+        </p>
+        <h1 class="zaglavlje__naslov" th:text="${festival.naziv}">Ritam Grada</h1>
+        <p class="zaglavlje__opis">
+            Odavde se vodi ceo festival — prijave bendova, bine, raspored nastupa,
+            prodaja karata i sponzorski paketi.
+        </p>
+    </header>
+
+    <section class="list">
+        <div class="list__stavka">
+            <span class="list__oznaka">Bendova</span>
+            <span class="list__vrednost" th:text="${statistika.bendova}">0</span>
+        </div>
+        <div class="list__stavka">
+            <span class="list__oznaka">Bina</span>
+            <span class="list__vrednost" th:text="${statistika.bina}">0</span>
+        </div>
+        <div class="list__stavka">
+            <span class="list__oznaka">Nastupa</span>
+            <span class="list__vrednost" th:text="${statistika.nastupa}">0</span>
+        </div>
+        <div class="list__stavka">
+            <span class="list__oznaka">Prodatih karata</span>
+            <span class="list__vrednost" th:text="${statistika.prodatihKarata}">0</span>
+        </div>
+        <div class="list__stavka">
+            <span class="list__oznaka">Prihod od karata</span>
+            <span class="list__vrednost list__vrednost--novac"
+                  th:text="|${#numbers.formatDecimal(statistika.prihodOdKarata, 1, 'POINT', 0, 'NONE')} RSD|">0 RSD</span>
+        </div>
+        <div class="list__stavka">
+            <span class="list__oznaka">Podrška sponzora</span>
+            <span class="list__vrednost list__vrednost--novac"
+                  th:text="|${#numbers.formatDecimal(statistika.podrskaSponzora, 1, 'POINT', 0, 'NONE')} RSD|">0 RSD</span>
+        </div>
+    </section>
+
+    <section class="sekcija">
+        <div class="sekcija__zaglavlje">
+            <h2 class="sekcija__naslov">Redosled nastupa</h2>
+            <a class="sekcija__veza" th:href="@{/raspored}">Ceo raspored</a>
+        </div>
+
+        <div class="redosled" th:if="${!raspored.isEmpty()}">
+            <th:block th:each="dan : ${raspored}">
+                <p class="redosled__dan"
+                   th:text="${#temporals.format(dan.key, 'EEEE, d. MMMM')}">Petak, 4. septembar</p>
+                <div class="redosled__stavka" th:each="nastup : ${dan.value}">
+                    <span class="redosled__vreme"
+                          th:text="${#temporals.format(nastup.pocetak, 'HH:mm')}">20:00</span>
+                    <span class="redosled__bend" th:text="${nastup.bend}">Severni Vetar</span>
+                    <span class="redosled__bina" th:text="${nastup.bina}">Glavna bina</span>
+                    <span class="redosled__trajanje" th:text="|${nastup.trajanjeMinuta} min|">90 min</span>
+                </div>
+            </th:block>
+        </div>
+
+        <div class="prazno" th:if="${raspored.isEmpty()}">
+            <p class="prazno__poruka">Nijedan nastup još nije zakazan.</p>
+            <a class="dugme" th:href="@{/nastupi/novi}">Zakaži nastup</a>
+        </div>
+    </section>
+
+    <section class="sekcija">
+        <div class="sekcija__zaglavlje">
+            <h2 class="sekcija__naslov">Celine</h2>
+        </div>
+
+        <div class="precice">
+            <a class="precica" th:href="@{/bendovi}">
+                <h3 class="precica__naslov">Bendovi</h3>
+                <p class="precica__opis">Prijavljeni izvođači, žanr, sastav i poreklo.</p>
+            </a>
+            <a class="precica" th:href="@{/bine}">
+                <h3 class="precica__naslov">Bine</h3>
+                <p class="precica__opis">Pozornice, lokacije i kapaciteti publike.</p>
+            </a>
+            <a class="precica" th:href="@{/nastupi}">
+                <h3 class="precica__naslov">Nastupi</h3>
+                <p class="precica__opis">Ko svira, na kojoj bini i u kom terminu.</p>
+            </a>
+            <a class="precica" th:href="@{/karte}">
+                <h3 class="precica__naslov">Karte</h3>
+                <p class="precica__opis">Prodaja ulaznica i pregled prihoda po tipu.</p>
+            </a>
+            <a class="precica" th:href="@{/sponzori}">
+                <h3 class="precica__naslov">Sponzori</h3>
+                <p class="precica__opis">Paketi podrške i kontakti sponzora.</p>
+            </a>
+        </div>
+    </section>
+
+</div>
+</body>
+</html>

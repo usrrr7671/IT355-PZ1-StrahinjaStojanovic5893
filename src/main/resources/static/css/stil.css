@@ -1,0 +1,536 @@
+/* ==========================================================================
+   Ritam Grada — stilovi aplikacije
+
+   Vizuelni pravac: štampani produkcijski list festivala. Boje su preuzete iz
+   rizograf štampe koncertnih plakata — dve boje mastila (indigo i fluorescentna
+   ružičasta) plus boja papira. Odatle i tanke linije, pravi uglovi i monospace
+   slog za vremena i brojeve, kao na pravom rasporedu nastupa.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Promenljive
+   -------------------------------------------------------------------------- */
+:root {
+    --mastilo: #1b1a3a;
+    --mastilo-blago: #343160;
+    --mastilo-prigusen: #6b6890;
+
+    --papir: #f2f0e9;
+    --papir-tamniji: #e6e2d6;
+    --papir-beli: #fbfaf6;
+
+    --fluo: #ff2e6c;
+    --akva: #009b98;
+    --zlato: #d99a1f;
+
+    --linija: rgba(27, 26, 58, 0.16);
+    --linija-jaca: rgba(27, 26, 58, 0.34);
+
+    --slog-naslov: "Archivo Black", "Arial Black", "Helvetica Neue", Impact, sans-serif;
+    --slog-tekst: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --slog-podaci: "IBM Plex Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+
+    --sirina-trake: 248px;
+    --radijus: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Osnovno
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--papir);
+    color: var(--mastilo);
+    font-family: var(--slog-tekst);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--mastilo);
+    text-decoration-color: var(--fluo);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--fluo);
+}
+
+:focus-visible {
+    outline: 2px solid var(--fluo);
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Raspored stranice — bočna traka i sadržaj
+   -------------------------------------------------------------------------- */
+.ljuska {
+    display: flex;
+    min-height: 100vh;
+}
+
+.traka {
+    width: var(--sirina-trake);
+    flex-shrink: 0;
+    background-color: var(--mastilo);
+    color: var(--papir);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.traka__zaglavlje {
+    padding: 28px 24px 22px;
+    border-bottom: 1px solid rgba(242, 240, 233, 0.16);
+}
+
+.traka__ime {
+    font-family: var(--slog-naslov);
+    font-size: 21px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--papir-beli);
+}
+
+.traka__uloga {
+    font-family: var(--slog-podaci);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fluo);
+    margin: 8px 0 0;
+}
+
+.traka__meni {
+    list-style: none;
+    margin: 0;
+    padding: 16px 0;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.traka__meni a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 24px;
+    color: rgba(242, 240, 233, 0.78);
+    text-decoration: none;
+    font-size: 15px;
+    border-left: 3px solid transparent;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.traka__meni a:hover {
+    color: var(--papir-beli);
+    background-color: rgba(242, 240, 233, 0.06);
+}
+
+.traka__meni a.aktivna {
+    color: var(--papir-beli);
+    border-left-color: var(--fluo);
+    background-color: rgba(255, 46, 108, 0.1);
+}
+
+.traka__broj {
+    font-family: var(--slog-podaci);
+    font-size: 11px;
+    color: var(--mastilo-prigusen);
+}
+
+.traka__meni a.aktivna .traka__broj,
+.traka__meni a:hover .traka__broj {
+    color: var(--fluo);
+}
+
+.traka__podnozje {
+    padding: 18px 24px 22px;
+    border-top: 1px solid rgba(242, 240, 233, 0.16);
+    font-family: var(--slog-podaci);
+    font-size: 11px;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+    color: rgba(242, 240, 233, 0.5);
+}
+
+.traka__podnozje p {
+    margin: 0;
+}
+
+.sadrzaj {
+    flex: 1;
+    min-width: 0;
+    padding: 40px 44px 72px;
+    max-width: 1180px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Zaglavlje stranice
+   -------------------------------------------------------------------------- */
+.zaglavlje {
+    margin-bottom: 32px;
+}
+
+.zaglavlje__nadnaslov {
+    font-family: var(--slog-podaci);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mastilo-prigusen);
+    margin: 0 0 12px;
+}
+
+/* Naslov je odštampan sa blagim pomerajem u drugoj boji mastila —
+   isti efekat kao kada se boje na plakatu ne poklope savršeno. */
+.zaglavlje__naslov {
+    font-family: var(--slog-naslov);
+    font-size: clamp(34px, 5vw, 54px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin: 0;
+    text-shadow: 3px 3px 0 var(--fluo);
+}
+
+.zaglavlje__opis {
+    margin: 16px 0 0;
+    max-width: 62ch;
+    color: var(--mastilo-blago);
+}
+
+.zaglavlje__red {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Produkcijski list — brojevi u zaglavlju
+   -------------------------------------------------------------------------- */
+.list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    border: 1px solid var(--linija-jaca);
+    background-color: var(--papir-beli);
+    margin-bottom: 40px;
+}
+
+.list__stavka {
+    padding: 18px 20px;
+    border-right: 1px solid var(--linija);
+}
+
+.list__stavka:last-child {
+    border-right: none;
+}
+
+.list__oznaka {
+    display: block;
+    font-family: var(--slog-podaci);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mastilo-prigusen);
+}
+
+.list__vrednost {
+    display: block;
+    font-family: var(--slog-naslov);
+    font-size: 30px;
+    line-height: 1.15;
+    margin-top: 6px;
+    letter-spacing: -0.01em;
+}
+
+.list__vrednost--novac {
+    font-size: 22px;
+}
+
+.list__dodatak {
+    font-family: var(--slog-podaci);
+    font-size: 11px;
+    color: var(--mastilo-prigusen);
+}
+
+/* --------------------------------------------------------------------------
+   6. Sekcije
+   -------------------------------------------------------------------------- */
+.sekcija {
+    margin-bottom: 44px;
+}
+
+.sekcija__zaglavlje {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--mastilo);
+}
+
+.sekcija__naslov {
+    font-family: var(--slog-naslov);
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.sekcija__veza {
+    font-family: var(--slog-podaci);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   7. Redosled nastupa
+   -------------------------------------------------------------------------- */
+.redosled {
+    border: 1px solid var(--linija-jaca);
+    background-color: var(--papir-beli);
+}
+
+.redosled__dan {
+    font-family: var(--slog-podaci);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    background-color: var(--papir-tamniji);
+    border-bottom: 1px solid var(--linija);
+    color: var(--mastilo-blago);
+}
+
+.redosled__stavka {
+    display: grid;
+    grid-template-columns: 92px 1fr 200px 88px;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--linija);
+}
+
+.redosled__stavka:last-child {
+    border-bottom: none;
+}
+
+.redosled__vreme {
+    font-family: var(--slog-podaci);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--mastilo);
+}
+
+.redosled__bend {
+    font-family: var(--slog-naslov);
+    font-size: 17px;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    line-height: 1.15;
+}
+
+.redosled__bina {
+    font-size: 14px;
+    color: var(--mastilo-blago);
+}
+
+.redosled__trajanje {
+    font-family: var(--slog-podaci);
+    font-size: 12px;
+    color: var(--mastilo-prigusen);
+    text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   8. Prečice ka celinama
+   -------------------------------------------------------------------------- */
+.precice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.precica {
+    display: block;
+    padding: 20px;
+    border: 1px solid var(--linija-jaca);
+    background-color: var(--papir-beli);
+    text-decoration: none;
+    border-radius: var(--radijus);
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.precica:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--mastilo);
+    box-shadow: 4px 4px 0 var(--fluo);
+    color: var(--mastilo);
+}
+
+.precica__naslov {
+    font-family: var(--slog-naslov);
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+}
+
+.precica__opis {
+    margin: 0;
+    font-size: 14px;
+    color: var(--mastilo-blago);
+}
+
+/* --------------------------------------------------------------------------
+   9. Prazno stanje
+   -------------------------------------------------------------------------- */
+.prazno {
+    border: 1px dashed var(--linija-jaca);
+    background-color: var(--papir-beli);
+    padding: 34px 24px;
+    text-align: center;
+}
+
+.prazno__poruka {
+    margin: 0 0 16px;
+    color: var(--mastilo-blago);
+}
+
+/* --------------------------------------------------------------------------
+   10. Dugmad
+   -------------------------------------------------------------------------- */
+.dugme {
+    display: inline-block;
+    font-family: var(--slog-podaci);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 11px 20px;
+    border: 1px solid var(--mastilo);
+    background-color: var(--mastilo);
+    color: var(--papir-beli);
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: var(--radijus);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dugme:hover {
+    background-color: var(--fluo);
+    border-color: var(--fluo);
+    color: var(--papir-beli);
+}
+
+.dugme--sporedno {
+    background-color: transparent;
+    color: var(--mastilo);
+}
+
+.dugme--sporedno:hover {
+    background-color: var(--mastilo);
+    color: var(--papir-beli);
+}
+
+.dugme--opasno {
+    background-color: transparent;
+    border-color: var(--fluo);
+    color: var(--fluo);
+}
+
+.dugme--opasno:hover {
+    background-color: var(--fluo);
+    color: var(--papir-beli);
+}
+
+/* --------------------------------------------------------------------------
+   11. Responzivnost
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .ljuska {
+        flex-direction: column;
+    }
+
+    .traka {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+
+    .traka__meni {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        gap: 2px;
+    }
+
+    .traka__meni a {
+        padding: 8px 12px;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+    }
+
+    .traka__meni a.aktivna {
+        border-left-color: transparent;
+        border-bottom-color: var(--fluo);
+    }
+
+    .traka__broj {
+        display: none;
+    }
+
+    .traka__podnozje {
+        display: none;
+    }
+
+    .sadrzaj {
+        padding: 28px 20px 56px;
+    }
+}
+
+@media (max-width: 640px) {
+    .redosled__stavka {
+        grid-template-columns: 72px 1fr;
+        row-gap: 4px;
+    }
+
+    .redosled__bina {
+        grid-column: 2;
+    }
+
+    .redosled__trajanje {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .zaglavlje__naslov {
+        text-shadow: 2px 2px 0 var(--fluo);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    .precica:hover {
+        transform: none;
+    }
+}
