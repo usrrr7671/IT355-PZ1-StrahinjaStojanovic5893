@@ -22,6 +22,16 @@
         </div>
     </section>
 
+    <nav class="filteri">
+        <span class="filteri__oznaka">Tip</span>
+        <a class="filter" th:href="@{/karte}"
+           th:classappend="${izabraniTip == null} ? 'filter--aktivan'">Sve karte</a>
+        <a class="filter" th:each="mogucnost : ${tipoviKarata}"
+           th:href="@{/karte(tip=${mogucnost})}"
+           th:classappend="${izabraniTip == mogucnost} ? 'filter--aktivan'"
+           th:text="${mogucnost.naziv}">Dnevna</a>
+    </nav>
+
     <div class="tabela-okvir" th:if="${!karte.isEmpty()}">
         <table class="tabela">
             <thead>
@@ -62,8 +72,15 @@
     </div>
 
     <div class="prazno" th:if="${karte.isEmpty()}">
-        <p class="prazno__poruka">Nijedna karta još nije prodata.</p>
-        <a class="dugme" th:href="@{/karte/nova}">Prodaj prvu kartu</a>
+        <p class="prazno__poruka" th:if="${izabraniTip != null}"
+           th:text="|Nijedna karta tipa ${izabraniTip.naziv} nije prodata.|">
+            Nijedna karta ovog tipa nije prodata.
+        </p>
+        <p class="prazno__poruka" th:if="${izabraniTip == null}">Nijedna karta još nije prodata.</p>
+
+        <a class="dugme dugme--sporedno" th:if="${izabraniTip != null}"
+           th:href="@{/karte}">Prikaži sve karte</a>
+        <a class="dugme" th:if="${izabraniTip == null}" th:href="@{/karte/nova}">Prodaj prvu kartu</a>
     </div>
 
 </div>

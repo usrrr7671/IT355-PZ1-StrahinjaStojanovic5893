@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
@@ -42,9 +43,18 @@ public class BendController {
         return Zanr.values();
     }
 
+    /**
+     * Ispisuje bendove, po potrebi samo one iz izabranog žanra.
+     *
+     * <p>Izbor stiže kao parametar u adresi, pa se suženi spisak može poslati
+     * linkom i osvežiti bez gubljenja filtera.</p>
+     *
+     * @param zanr izabrani žanr, izostaje kada se traže svi bendovi
+     */
     @GetMapping
-    public String lista(Model model) {
-        model.addAttribute("bendovi", bendService.sviBendovi());
+    public String lista(@RequestParam(name = "zanr", required = false) Zanr zanr, Model model) {
+        model.addAttribute("bendovi", bendService.sviBendovi(zanr));
+        model.addAttribute("izabraniZanr", zanr);
         return "bendovi/lista";
     }
 

@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
@@ -33,9 +34,15 @@ public class SponzorController {
         return NivoSponzorstva.values();
     }
 
+    /**
+     * Ispisuje sponzore, po potrebi samo one sa izabranog nivoa.
+     *
+     * @param nivo izabrani nivo sponzorstva, izostaje kada se traže svi sponzori
+     */
     @GetMapping
-    public String lista(Model model) {
-        model.addAttribute("sponzori", sponzorService.sviPoZnacaju());
+    public String lista(@RequestParam(name = "nivo", required = false) NivoSponzorstva nivo, Model model) {
+        model.addAttribute("sponzori", sponzorService.sviPoZnacaju(nivo));
+        model.addAttribute("izabraniNivo", nivo);
         return "sponzori/lista";
     }
 

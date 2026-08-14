@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
@@ -33,9 +34,18 @@ public class KartaController {
         return TipKarte.values();
     }
 
+    /**
+     * Ispisuje prodate karte, po potrebi samo one izabranog tipa.
+     *
+     * <p>Zbir po tipovima se ne sužava — on i dalje pokazuje celu prodaju, jer bi
+     * inače izbor tipa sakrio podatak sa kojim se izabrani tip poredi.</p>
+     *
+     * @param tip izabrani tip karte, izostaje kada se traže sve karte
+     */
     @GetMapping
-    public String lista(Model model) {
-        model.addAttribute("karte", kartaService.sveKarte());
+    public String lista(@RequestParam(name = "tip", required = false) TipKarte tip, Model model) {
+        model.addAttribute("karte", kartaService.sveKarte(tip));
+        model.addAttribute("izabraniTip", tip);
         model.addAttribute("pregledPoTipovima", kartaService.pregledPoTipovima());
         return "karte/lista";
     }

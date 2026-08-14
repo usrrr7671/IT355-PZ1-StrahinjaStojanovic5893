@@ -12,6 +12,18 @@
         <a class="dugme" th:href="@{/bendovi/novi}">Prijavi bend</a>
     </header>
 
+    <!-- Izbor žanra je obična GET veza, pa se suženi spisak vidi u adresi i može
+         se poslati linkom. Izdvajanje radi servis, ovde se samo bira. -->
+    <nav class="filteri">
+        <span class="filteri__oznaka">Žanr</span>
+        <a class="filter" th:href="@{/bendovi}"
+           th:classappend="${izabraniZanr == null} ? 'filter--aktivan'">Svi žanrovi</a>
+        <a class="filter" th:each="mogucnost : ${zanrovi}"
+           th:href="@{/bendovi(zanr=${mogucnost})}"
+           th:classappend="${izabraniZanr == mogucnost} ? 'filter--aktivan'"
+           th:text="${mogucnost.naziv}">Rok</a>
+    </nav>
+
     <div class="tabela-okvir" th:if="${!bendovi.isEmpty()}">
         <table class="tabela">
             <thead>
@@ -45,8 +57,15 @@
     </div>
 
     <div class="prazno" th:if="${bendovi.isEmpty()}">
-        <p class="prazno__poruka">Nijedan bend još nije prijavljen.</p>
-        <a class="dugme" th:href="@{/bendovi/novi}">Prijavi prvi bend</a>
+        <p class="prazno__poruka" th:if="${izabraniZanr != null}"
+           th:text="|U žanru ${izabraniZanr.naziv} nema prijavljenih bendova.|">
+            U ovom žanru nema prijavljenih bendova.
+        </p>
+        <p class="prazno__poruka" th:if="${izabraniZanr == null}">Nijedan bend još nije prijavljen.</p>
+
+        <a class="dugme dugme--sporedno" th:if="${izabraniZanr != null}"
+           th:href="@{/bendovi}">Prikaži sve bendove</a>
+        <a class="dugme" th:if="${izabraniZanr == null}" th:href="@{/bendovi/novi}">Prijavi prvi bend</a>
     </div>
 
 </div>

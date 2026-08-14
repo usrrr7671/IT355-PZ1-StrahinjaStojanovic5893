@@ -12,6 +12,16 @@
         <a class="dugme" th:href="@{/sponzori/novi}">Dodaj sponzora</a>
     </header>
 
+    <nav class="filteri">
+        <span class="filteri__oznaka">Nivo</span>
+        <a class="filter" th:href="@{/sponzori}"
+           th:classappend="${izabraniNivo == null} ? 'filter--aktivan'">Svi nivoi</a>
+        <a class="filter" th:each="mogucnost : ${nivoi}"
+           th:href="@{/sponzori(nivo=${mogucnost})}"
+           th:classappend="${izabraniNivo == mogucnost} ? 'filter--aktivan'"
+           th:text="${mogucnost.naziv}">Zlatni</a>
+    </nav>
+
     <!-- Servis vraća sponzore poređane po značaju paketa, pa je prvi u tabeli
          uvek generalni pokrovitelj. -->
     <div class="tabela-okvir" th:if="${!sponzori.isEmpty()}">
@@ -58,8 +68,15 @@
     </div>
 
     <div class="prazno" th:if="${sponzori.isEmpty()}">
-        <p class="prazno__poruka">Nijedan sponzor još nije upisan.</p>
-        <a class="dugme" th:href="@{/sponzori/novi}">Dodaj prvog sponzora</a>
+        <p class="prazno__poruka" th:if="${izabraniNivo != null}"
+           th:text="|Na nivou ${izabraniNivo.naziv} nema upisanih sponzora.|">
+            Na ovom nivou nema upisanih sponzora.
+        </p>
+        <p class="prazno__poruka" th:if="${izabraniNivo == null}">Nijedan sponzor još nije upisan.</p>
+
+        <a class="dugme dugme--sporedno" th:if="${izabraniNivo != null}"
+           th:href="@{/sponzori}">Prikaži sve sponzore</a>
+        <a class="dugme" th:if="${izabraniNivo == null}" th:href="@{/sponzori/novi}">Dodaj prvog sponzora</a>
     </div>
 
 </div>

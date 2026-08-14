@@ -1,6 +1,7 @@
 package com.it355.festival.service;
 
 import com.it355.festival.model.Bend;
+import com.it355.festival.model.Zanr;
 import com.it355.festival.repository.BendRepozitorijum;
 import com.it355.festival.repository.NastupRepozitorijum;
 import org.springframework.stereotype.Service;
@@ -29,7 +30,20 @@ public class BendService {
      * @return svi bendovi, poređani po redosledu unosa
      */
     public List<Bend> sviBendovi() {
-        return bendovi.nadjiSve();
+        return sviBendovi(null);
+    }
+
+    /**
+     * Vraća bendove jednog žanra ili sve bendove.
+     *
+     * <p>Izdvajanje po žanru radi servis, a ne pogled — šablon dobija gotovu listu
+     * i ostaje bez ijedne provere.</p>
+     *
+     * @param zanr traženi žanr, ili {@code null} za sve žanrove
+     * @return bendovi koji odgovaraju izboru, poređani po redosledu unosa
+     */
+    public List<Bend> sviBendovi(Zanr zanr) {
+        return zanr == null ? bendovi.nadjiSve() : bendovi.nadjiPoZanru(zanr);
     }
 
     /**

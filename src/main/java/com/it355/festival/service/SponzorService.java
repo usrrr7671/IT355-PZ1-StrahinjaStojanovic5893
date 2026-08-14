@@ -23,7 +23,22 @@ public class SponzorService {
      * @return sponzori poređani po značaju paketa, pa po iznosu podrške
      */
     public List<Sponzor> sviPoZnacaju() {
-        return sponzori.nadjiSvePoZnacaju();
+        return sviPoZnacaju(null);
+    }
+
+    /**
+     * Vraća sponzore jednog nivoa ili sve sponzore.
+     *
+     * <p>Izdvajanje se radi nad već poređanom listom, pa i izdvojeni sponzori
+     * ostaju poređani po iznosu podrške.</p>
+     *
+     * @param nivo traženi nivo sponzorstva, ili {@code null} za sve nivoe
+     * @return sponzori koji odgovaraju izboru
+     */
+    public List<Sponzor> sviPoZnacaju(NivoSponzorstva nivo) {
+        return sponzori.nadjiSvePoZnacaju().stream()
+                .filter(sponzor -> nivo == null || sponzor.getNivo() == nivo)
+                .toList();
     }
 
     /**

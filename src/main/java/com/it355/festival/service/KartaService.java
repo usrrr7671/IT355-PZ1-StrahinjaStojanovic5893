@@ -35,7 +35,17 @@ public class KartaService {
      * @return sve prodate karte
      */
     public List<Karta> sveKarte() {
-        return karte.nadjiSve();
+        return sveKarte(null);
+    }
+
+    /**
+     * Vraća prodate karte jednog tipa ili sve prodate karte.
+     *
+     * @param tip traženi tip karte, ili {@code null} za sve tipove
+     * @return karte koje odgovaraju izboru
+     */
+    public List<Karta> sveKarte(TipKarte tip) {
+        return tip == null ? karte.nadjiSve() : karte.nadjiPoTipu(tip);
     }
 
     /**
