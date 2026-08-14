@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Raspored', 'raspored', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje">
+        <p class="zaglavlje__nadnaslov"
+           th:text="|${#temporals.format(festival.pocetak, 'd.')}–${#temporals.format(festival.kraj, 'd. MMMM yyyy.')}|">
+            4–6. septembar 2026.
+        </p>
+        <h1 class="zaglavlje__naslov">Raspored</h1>
+        <p class="zaglavlje__opis"
+           th:text="${izabranaBina == null}
+                    ? 'Svi zakazani nastupi, poređani po danima i satnici.'
+                    : |Nastupi na bini ${izabranaBina.naziv}, poređani po danima i satnici.|">
+            Svi zakazani nastupi, poređani po danima i satnici.
+        </p>
+    </header>
+
+    <!-- Izbor bine je obična GET veza: izabrana bina ostaje u adresi, pa se raspored
+         jedne pozornice može poslati linkom. -->
+    <nav class="filteri" th:if="${!bine.isEmpty()}">
+        <span class="filteri__oznaka">Bina</span>
+        <a class="filter" th:href="@{/raspored}"
+           th:classappend="${izabranaBina == null} ? 'filter--aktivan'">Sve bine</a>
+        <a class="filter" th:each="bina : ${bine}"
+           th:href="@{/raspored(bina=${bina.id})}"
+           th:classappend="${izabranaBina == bina} ? 'filter--aktivan'"
+           th:text="${bina.naziv}">Glavna bina</a>
+    </nav>
+
+    <section class="plan" th:each="dan : ${raspored}">
+        <div class="plan__dan">
+            <h2 class="plan__naziv" th:text="${#temporals.format(dan.key, 'EEEE')}">petak</h2>
+            <p class="plan__datum" th:text="${#temporals.format(dan.key, 'd. MMMM yyyy.')}">4. septembar 2026.</p>
+            <p class="plan__broj"
+               th:text="${dan.value.size() == 1} ? '1 nastup' : |${dan.value.size()} nastupa|">4 nastupa</p>
+        </div>
+
+        <ol class="plan__stavke">
+            <li class="plan__stavka" th:each="nastup : ${dan.value}">
+                <span class="plan__vreme"
+                      th:text="|${#temporals.format(nastup.pocetak, 'HH:mm')}–${#temporals.format(nastup.kraj, 'HH:mm')}|">
+                    20:00–21:30
+                </span>
+                <span class="plan__bend" th:text="${nastup.bend}">Severni Vetar</span>
+                <span class="plan__bina" th:text="${nastup.bina}">Glavna bina</span>
+                <span class="plan__trajanje" th:text="|${nastup.trajanjeMinuta} min|">90 min</span>
+                <p class="plan__napomena" th:if="${nastup.napomena != null}"
+                   th:text="${nastup.napomena}">Napomena.</p>
+            </li>
+        </ol>
+    </section>
+
+    <div class="prazno" th:if="${raspored.isEmpty()}">
+        <p class="prazno__poruka" th:if="${izabranaBina != null}"
+           th:text="|Na bini ${izabranaBina.naziv} još nema zakazanih nastupa.|">
+            Na ovoj bini još nema zakazanih nastupa.
+        </p>
+        <p class="prazno__poruka" th:if="${izabranaBina == null}">Nijedan nastup još nije zakazan.</p>
+
+        <a class="dugme dugme--sporedno" th:if="${izabranaBina != null}"
+           th:href="@{/raspored}">Prikaži ceo raspored</a>
+        <a class="dugme" th:if="${izabranaBina == null}" th:href="@{/nastupi/novi}">Zakaži nastup</a>
+    </div>
+
+</div>
+</body>
+</html>

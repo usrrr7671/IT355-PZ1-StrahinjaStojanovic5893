@@ -67,14 +67,29 @@ public class PregledService {
     /**
      * Sastavlja ceo raspored nastupa, grupisan po danima festivala.
      *
-     * <p>Redosled dana i redosled nastupa unutar dana su hronološki, pa se koristi
-     * {@link LinkedHashMap} koji pamti redosled ubacivanja.</p>
-     *
      * @return raspored po danima, u hronološkom redosledu
      */
     public Map<LocalDate, List<NastupNaRasporedu>> rasporedPoDanima() {
+        return rasporedPoDanima(null);
+    }
+
+    /**
+     * Sastavlja raspored nastupa jedne bine ili celog festivala.
+     *
+     * <p>Redosled dana i redosled nastupa unutar dana su hronološki, pa se koristi
+     * {@link LinkedHashMap} koji pamti redosled ubacivanja. Dan u kome posle
+     * izdvajanja bine ne ostane nijedan nastup uopšte se ne upisuje u mapu, pa
+     * pogled ne mora da proverava prazne dane.</p>
+     *
+     * @param binaId oznaka bine čiji se raspored traži, ili {@code null} za sve bine
+     * @return raspored po danima, u hronološkom redosledu
+     */
+    public Map<LocalDate, List<NastupNaRasporedu>> rasporedPoDanima(Long binaId) {
         Map<LocalDate, List<NastupNaRasporedu>> raspored = new LinkedHashMap<>();
         for (Nastup nastup : nastupi.nadjiSveHronoloski()) {
+            if (binaId != null && !binaId.equals(nastup.getBinaId())) {
+                continue;
+            }
             LocalDate dan = nastup.getPocetak().toLocalDate();
             raspored.computeIfAbsent(dan, kljuc -> new ArrayList<>()).add(nastupService.uPrikaz(nastup));
         }

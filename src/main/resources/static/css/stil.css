@@ -792,7 +792,105 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   16. Responzivnost
+   16. Raspored po danima
+   -------------------------------------------------------------------------- */
+
+/* Dan stoji sa strane kao na štampanom plakatu, a satnica teče pored njega. */
+.plan {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    border: 1px solid var(--linija-jaca);
+    background-color: var(--papir-beli);
+    margin-bottom: 22px;
+}
+
+.plan__dan {
+    padding: 22px 20px;
+    background-color: var(--papir-tamniji);
+    border-right: 1px solid var(--linija);
+}
+
+.plan__naziv {
+    font-family: var(--slog-naslov);
+    font-size: 22px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.plan__datum {
+    font-family: var(--slog-podaci);
+    font-size: 12px;
+    color: var(--mastilo-blago);
+    margin: 8px 0 0;
+}
+
+.plan__broj {
+    font-family: var(--slog-podaci);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mastilo-prigusen);
+    margin: 14px 0 0;
+}
+
+.plan__stavke {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.plan__stavka {
+    display: grid;
+    grid-template-columns: 128px 1fr 190px 78px;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--linija);
+}
+
+.plan__stavka:last-child {
+    border-bottom: none;
+}
+
+.plan__vreme {
+    font-family: var(--slog-podaci);
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.plan__bend {
+    font-family: var(--slog-naslov);
+    font-size: 17px;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+}
+
+.plan__bina {
+    font-size: 14px;
+    color: var(--mastilo-blago);
+}
+
+.plan__trajanje {
+    font-family: var(--slog-podaci);
+    font-size: 12px;
+    color: var(--mastilo-prigusen);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.plan__napomena {
+    grid-column: 2 / -1;
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--mastilo-blago);
+}
+
+/* --------------------------------------------------------------------------
+   17. Responzivnost
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
     .ljuska {
@@ -834,6 +932,30 @@ a:hover {
     .sadrzaj {
         padding: 28px 20px 56px;
     }
+
+    /* Dan se sa bočne kolone premešta u traku iznad satnice. */
+    .plan {
+        grid-template-columns: 1fr;
+    }
+
+    .plan__dan {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 14px;
+        padding: 14px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--linija);
+    }
+
+    .plan__naziv {
+        font-size: 17px;
+    }
+
+    .plan__datum,
+    .plan__broj {
+        margin: 0;
+    }
 }
 
 @media (max-width: 640px) {
@@ -861,6 +983,18 @@ a:hover {
     }
 
     .redosled__trajanje {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .plan__stavka {
+        grid-template-columns: 112px 1fr;
+        row-gap: 4px;
+    }
+
+    .plan__bina,
+    .plan__trajanje,
+    .plan__napomena {
         grid-column: 2;
         text-align: left;
     }
