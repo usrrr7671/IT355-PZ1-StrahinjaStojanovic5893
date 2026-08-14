@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="sr" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmenti/layout :: osnova('Zapis nije nađen', '', ~{:: #telo})}">
+      th:replace="~{fragmenti/layout :: osnova(${naslov}, '', ~{:: #telo})}">
 <body>
 <div id="telo">
 
     <header class="zaglavlje">
-        <p class="zaglavlje__nadnaslov">Greška 404</p>
-        <h1 class="zaglavlje__naslov">Zapis nije nađen</h1>
+        <p class="zaglavlje__nadnaslov" th:text="|Greška ${sifra}|">Greška 404</p>
+        <h1 class="zaglavlje__naslov" th:text="${naslov}">Zapis nije nađen</h1>
     </header>
 
     <div class="prazno">
