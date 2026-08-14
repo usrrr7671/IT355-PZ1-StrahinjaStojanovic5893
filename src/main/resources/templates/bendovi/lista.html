@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Bendovi', 'bendovi', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje zaglavlje__red">
+        <div>
+            <p class="zaglavlje__nadnaslov">Prijavljeni izvođači</p>
+            <h1 class="zaglavlje__naslov">Bendovi</h1>
+        </div>
+        <a class="dugme" th:href="@{/bendovi/novi}">Prijavi bend</a>
+    </header>
+
+    <div class="tabela-okvir" th:if="${!bendovi.isEmpty()}">
+        <table class="tabela">
+            <thead>
+            <tr>
+                <th>Bend</th>
+                <th>Žanr</th>
+                <th>Poreklo</th>
+                <th class="tabela__broj">Članova</th>
+                <th>Opis</th>
+                <th class="tabela__akcije">Radnje</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="bend : ${bendovi}">
+                <td class="tabela__glavno" th:text="${bend.naziv}">Severni Vetar</td>
+                <td><span class="oznaka" th:text="${bend.zanr.naziv}">Rok</span></td>
+                <td th:text="${bend.zemljaPorekla}">Srbija</td>
+                <td class="tabela__broj" th:text="${bend.brojClanova}">5</td>
+                <td class="tabela__opis" th:text="${bend.opis}">Opis benda.</td>
+                <td class="tabela__akcije">
+                    <a class="radnja" th:href="@{/bendovi/{id}/izmena(id=${bend.id})}">Izmeni</a>
+                    <form class="radnja-forma" method="post"
+                          th:action="@{/bendovi/{id}/brisanje(id=${bend.id})}"
+                          onsubmit="return confirm('Obrisati ovaj bend?');">
+                        <button class="radnja radnja--opasna" type="submit">Obriši</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="prazno" th:if="${bendovi.isEmpty()}">
+        <p class="prazno__poruka">Nijedan bend još nije prijavljen.</p>
+        <a class="dugme" th:href="@{/bendovi/novi}">Prijavi prvi bend</a>
+    </div>
+
+</div>
+</body>
+</html>

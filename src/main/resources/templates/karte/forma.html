@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Karta', 'karte', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje">
+        <p class="zaglavlje__nadnaslov"
+           th:text="${karta.id == null} ? 'Nova prodaja' : ${karta.serijskiBroj}">Nova prodaja</p>
+        <h1 class="zaglavlje__naslov"
+            th:text="${karta.id == null} ? 'Prodaja karte' : 'Izmena karte'">Prodaja karte</h1>
+    </header>
+
+    <form class="forma" method="post" th:action="@{/karte}" th:object="${karta}" novalidate>
+
+        <div th:replace="~{fragmenti/polja :: opsteGreske}"></div>
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="polje">
+            <label class="polje__oznaka" for="tip">Tip karte</label>
+            <select class="polje__unos" id="tip" th:field="*{tip}"
+                    th:classappend="${#fields.hasErrors('tip')} ? 'polje__unos--greska'">
+                <option value="">— izaberite tip —</option>
+                <option th:each="mogucnost : ${tipoviKarata}"
+                        th:value="${mogucnost}"
+                        th:text="|${mogucnost.naziv} · ${mogucnost.preporucenaCena} RSD|">Dnevna · 2500 RSD</option>
+            </select>
+            <p class="polje__greska" th:if="${#fields.hasErrors('tip')}" th:errors="*{tip}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="cena">Cena (RSD)</label>
+            <input class="polje__unos" type="number" id="cena" min="0" step="50" th:field="*{cena}"
+                   th:classappend="${#fields.hasErrors('cena')} ? 'polje__unos--greska'">
+            <p class="polje__pomoc">Popust je dozvoljen, ali cena ne sme pasti ispod polovine preporučene.</p>
+            <p class="polje__greska" th:if="${#fields.hasErrors('cena')}" th:errors="*{cena}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="imeKupca">Ime i prezime kupca</label>
+            <input class="polje__unos" type="text" id="imeKupca" th:field="*{imeKupca}"
+                   th:classappend="${#fields.hasErrors('imeKupca')} ? 'polje__unos--greska'">
+            <p class="polje__greska" th:if="${#fields.hasErrors('imeKupca')}" th:errors="*{imeKupca}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="email">E-mail kupca</label>
+            <input class="polje__unos" type="email" id="email" th:field="*{email}"
+                   th:classappend="${#fields.hasErrors('email')} ? 'polje__unos--greska'">
+            <p class="polje__pomoc">Na ovu adresu se šalje elektronska ulaznica.</p>
+            <p class="polje__greska" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="datumProdaje">Datum prodaje</label>
+            <input class="polje__unos" type="date" id="datumProdaje" th:field="*{datumProdaje}"
+                   th:max="${festival.kraj}"
+                   th:classappend="${#fields.hasErrors('datumProdaje')} ? 'polje__unos--greska'">
+            <p class="polje__greska" th:if="${#fields.hasErrors('datumProdaje')}"
+               th:errors="*{datumProdaje}">Greška</p>
+        </div>
+
+        <div class="polje" th:if="${karta.id != null}">
+            <span class="polje__oznaka">Serijski broj</span>
+            <p class="polje__vrednost" th:text="${karta.serijskiBroj}">RG-2026-VIKEND-0001</p>
+            <p class="polje__pomoc">Serijski broj se dodeljuje pri prodaji i ne menja se.</p>
+        </div>
+
+        <div class="forma__radnje">
+            <button class="dugme" type="submit">Sačuvaj</button>
+            <a class="dugme dugme--sporedno" th:href="@{/karte}">Odustani</a>
+        </div>
+
+    </form>
+
+</div>
+</body>
+</html>

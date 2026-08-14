@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Sponzori', 'sponzori', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje zaglavlje__red">
+        <div>
+            <p class="zaglavlje__nadnaslov">Podrška festivalu</p>
+            <h1 class="zaglavlje__naslov">Sponzori</h1>
+        </div>
+        <a class="dugme" th:href="@{/sponzori/novi}">Dodaj sponzora</a>
+    </header>
+
+    <!-- Servis vraća sponzore poređane po značaju paketa, pa je prvi u tabeli
+         uvek generalni pokrovitelj. -->
+    <div class="tabela-okvir" th:if="${!sponzori.isEmpty()}">
+        <table class="tabela">
+            <thead>
+            <tr>
+                <th>Sponzor</th>
+                <th>Nivo</th>
+                <th class="tabela__broj">Iznos podrške</th>
+                <th>Kontakt</th>
+                <th>Sajt</th>
+                <th class="tabela__akcije">Radnje</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="sponzor : ${sponzori}">
+                <td class="tabela__glavno" th:text="${sponzor.naziv}">Elektro Balkan</td>
+                <td>
+                    <span class="oznaka"
+                          th:classappend="${sponzor.nivo.name() == 'GENERALNI' ? 'oznaka--istaknuta' : (sponzor.nivo.name() == 'ZLATNI' ? 'oznaka--zlato' : '')}"
+                          th:text="${sponzor.nivo.naziv}">Zlatni</span>
+                </td>
+                <td class="tabela__broj"
+                    th:text="|${#numbers.formatDecimal(sponzor.iznosPodrske, 1, 'POINT', 0, 'NONE')} RSD|">
+                    1.500.000 RSD
+                </td>
+                <td th:text="${sponzor.kontaktEmail}">kontakt@primer.rs</td>
+                <td>
+                    <a th:if="${sponzor.sajt != null}" th:href="${sponzor.sajt}"
+                       th:text="${sponzor.sajt}" target="_blank" rel="noopener">www.primer.rs</a>
+                    <span th:if="${sponzor.sajt == null}" class="tabela__prazno">—</span>
+                </td>
+                <td class="tabela__akcije">
+                    <a class="radnja" th:href="@{/sponzori/{id}/izmena(id=${sponzor.id})}">Izmeni</a>
+                    <form class="radnja-forma" method="post"
+                          th:action="@{/sponzori/{id}/brisanje(id=${sponzor.id})}"
+                          onsubmit="return confirm('Obrisati ovog sponzora?');">
+                        <button class="radnja radnja--opasna" type="submit">Obriši</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="prazno" th:if="${sponzori.isEmpty()}">
+        <p class="prazno__poruka">Nijedan sponzor još nije upisan.</p>
+        <a class="dugme" th:href="@{/sponzori/novi}">Dodaj prvog sponzora</a>
+    </div>
+
+</div>
+</body>
+</html>

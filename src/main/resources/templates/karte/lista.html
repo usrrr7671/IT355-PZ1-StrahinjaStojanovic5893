@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Karte', 'karte', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje zaglavlje__red">
+        <div>
+            <p class="zaglavlje__nadnaslov">Prodaja ulaznica</p>
+            <h1 class="zaglavlje__naslov">Karte</h1>
+        </div>
+        <a class="dugme" th:href="@{/karte/nova}">Prodaj kartu</a>
+    </header>
+
+    <!-- Zbir po tipovima karata dolazi gotov iz servisa, pa se ovde samo ispisuje. -->
+    <section class="list">
+        <div class="list__stavka" th:each="stavka : ${pregledPoTipovima}">
+            <span class="list__oznaka" th:text="${stavka.tip.naziv}">Dnevna</span>
+            <span class="list__vrednost" th:text="${stavka.brojProdatih}">0</span>
+            <span class="list__dodatak"
+                  th:text="|${#numbers.formatDecimal(stavka.prihod, 1, 'POINT', 0, 'NONE')} RSD|">0 RSD</span>
+        </div>
+    </section>
+
+    <div class="tabela-okvir" th:if="${!karte.isEmpty()}">
+        <table class="tabela">
+            <thead>
+            <tr>
+                <th>Serijski broj</th>
+                <th>Tip</th>
+                <th>Kupac</th>
+                <th>E-mail</th>
+                <th>Datum prodaje</th>
+                <th class="tabela__broj">Cena</th>
+                <th class="tabela__akcije">Radnje</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="karta : ${karte}">
+                <td class="tabela__sifra" th:text="${karta.serijskiBroj}">RG-2026-VIKEND-0001</td>
+                <td>
+                    <span class="oznaka"
+                          th:classappend="${karta.tip.name() == 'VIP' ? 'oznaka--istaknuta' : (karta.tip.name() == 'VIKEND' ? 'oznaka--akva' : '')}"
+                          th:text="${karta.tip.naziv}">Vikend</span>
+                </td>
+                <td class="tabela__glavno" th:text="${karta.imeKupca}">Milan Petrović</td>
+                <td th:text="${karta.email}">kupac@primer.rs</td>
+                <td th:text="${#temporals.format(karta.datumProdaje, 'd. MMMM yyyy.')}">1. avgust 2026.</td>
+                <td class="tabela__broj"
+                    th:text="|${#numbers.formatDecimal(karta.cena, 1, 'POINT', 0, 'NONE')} RSD|">5.500 RSD</td>
+                <td class="tabela__akcije">
+                    <a class="radnja" th:href="@{/karte/{id}/izmena(id=${karta.id})}">Izmeni</a>
+                    <form class="radnja-forma" method="post"
+                          th:action="@{/karte/{id}/brisanje(id=${karta.id})}"
+                          onsubmit="return confirm('Poništiti ovu kartu?');">
+                        <button class="radnja radnja--opasna" type="submit">Poništi</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="prazno" th:if="${karte.isEmpty()}">
+        <p class="prazno__poruka">Nijedna karta još nije prodata.</p>
+        <a class="dugme" th:href="@{/karte/nova}">Prodaj prvu kartu</a>
+    </div>
+
+</div>
+</body>
+</html>

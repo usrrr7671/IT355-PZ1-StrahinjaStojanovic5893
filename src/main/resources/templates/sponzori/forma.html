@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Sponzor', 'sponzori', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje">
+        <p class="zaglavlje__nadnaslov"
+           th:text="${sponzor.id == null} ? 'Nov ugovor' : 'Izmena ugovora'">Nov ugovor</p>
+        <h1 class="zaglavlje__naslov"
+            th:text="${sponzor.id == null} ? 'Novi sponzor' : ${sponzor.naziv}">Novi sponzor</h1>
+    </header>
+
+    <form class="forma" method="post" th:action="@{/sponzori}" th:object="${sponzor}" novalidate>
+
+        <div th:replace="~{fragmenti/polja :: opsteGreske}"></div>
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="polje">
+            <label class="polje__oznaka" for="naziv">Naziv sponzora</label>
+            <input class="polje__unos" type="text" id="naziv" th:field="*{naziv}"
+                   th:classappend="${#fields.hasErrors('naziv')} ? 'polje__unos--greska'">
+            <p class="polje__greska" th:if="${#fields.hasErrors('naziv')}" th:errors="*{naziv}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="nivo">Nivo sponzorstva</label>
+            <select class="polje__unos" id="nivo" th:field="*{nivo}"
+                    th:classappend="${#fields.hasErrors('nivo')} ? 'polje__unos--greska'">
+                <option value="">— izaberite nivo —</option>
+                <option th:each="mogucnost : ${nivoi}"
+                        th:value="${mogucnost}" th:text="${mogucnost.naziv}">Zlatni</option>
+            </select>
+            <p class="polje__pomoc">Generalni pokrovitelj može biti samo jedan.</p>
+            <p class="polje__greska" th:if="${#fields.hasErrors('nivo')}" th:errors="*{nivo}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="iznosPodrske">Iznos podrške (RSD)</label>
+            <input class="polje__unos" type="number" id="iznosPodrske" min="0" step="1000"
+                   th:field="*{iznosPodrske}"
+                   th:classappend="${#fields.hasErrors('iznosPodrske')} ? 'polje__unos--greska'">
+            <p class="polje__greska" th:if="${#fields.hasErrors('iznosPodrske')}"
+               th:errors="*{iznosPodrske}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="kontaktEmail">Kontakt e-mail</label>
+            <input class="polje__unos" type="email" id="kontaktEmail" th:field="*{kontaktEmail}"
+                   th:classappend="${#fields.hasErrors('kontaktEmail')} ? 'polje__unos--greska'">
+            <p class="polje__greska" th:if="${#fields.hasErrors('kontaktEmail')}"
+               th:errors="*{kontaktEmail}">Greška</p>
+        </div>
+
+        <div class="polje polje--siroko">
+            <label class="polje__oznaka" for="sajt">Sajt</label>
+            <input class="polje__unos" type="url" id="sajt" th:field="*{sajt}"
+                   placeholder="https://" th:classappend="${#fields.hasErrors('sajt')} ? 'polje__unos--greska'">
+            <p class="polje__pomoc">Neobavezno. Adresa se prikazuje u tabeli sponzora.</p>
+            <p class="polje__greska" th:if="${#fields.hasErrors('sajt')}" th:errors="*{sajt}">Greška</p>
+        </div>
+
+        <div class="forma__radnje">
+            <button class="dugme" type="submit">Sačuvaj</button>
+            <a class="dugme dugme--sporedno" th:href="@{/sponzori}">Odustani</a>
+        </div>
+
+    </form>
+
+</div>
+</body>
+</html>

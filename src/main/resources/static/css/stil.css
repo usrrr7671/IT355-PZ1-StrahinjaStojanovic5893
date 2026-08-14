@@ -260,6 +260,8 @@ a:hover {
 }
 
 .list__dodatak {
+    display: block;
+    margin-top: 4px;
     font-family: var(--slog-podaci);
     font-size: 11px;
     color: var(--mastilo-prigusen);
@@ -458,7 +460,285 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   11. Responzivnost
+   11. Poruke o ishodu radnje
+   -------------------------------------------------------------------------- */
+.poruka {
+    margin: 0 0 24px;
+    padding: 13px 18px;
+    background-color: var(--papir-beli);
+    border: 1px solid var(--linija);
+    border-left-width: 4px;
+    border-left-style: solid;
+    font-size: 14px;
+}
+
+.poruka--uspeh {
+    border-left-color: var(--akva);
+}
+
+.poruka--greska {
+    border-left-color: var(--fluo);
+    color: var(--mastilo);
+}
+
+/* --------------------------------------------------------------------------
+   12. Tabele
+   -------------------------------------------------------------------------- */
+
+/* Okvir preuzima ivicu i klizanje, pa uska tabela na telefonu ne razvlači stranicu. */
+.tabela-okvir {
+    border: 1px solid var(--linija-jaca);
+    background-color: var(--papir-beli);
+    overflow-x: auto;
+    margin-bottom: 8px;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela th {
+    font-family: var(--slog-podaci);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--mastilo-blago);
+    background-color: var(--papir-tamniji);
+    padding: 11px 16px;
+    border-bottom: 2px solid var(--mastilo);
+    white-space: nowrap;
+}
+
+.tabela td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--linija);
+    vertical-align: middle;
+}
+
+.tabela tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela tbody tr:hover {
+    background-color: rgba(255, 46, 108, 0.05);
+}
+
+.tabela__glavno {
+    font-family: var(--slog-naslov);
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+}
+
+/* Zaglavlje kolone piše se istom stranom kao i vrednosti ispod njega — zato je
+   selektor napisan tako da važi i za <th> i za <td>. */
+.tabela .tabela__broj {
+    font-family: var(--slog-podaci);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tabela__vreme {
+    font-family: var(--slog-podaci);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.tabela__sifra {
+    font-family: var(--slog-podaci);
+    font-size: 12px;
+    color: var(--mastilo-blago);
+    white-space: nowrap;
+}
+
+.tabela__opis {
+    font-size: 13px;
+    color: var(--mastilo-blago);
+    max-width: 260px;
+}
+
+.tabela__prazno {
+    color: var(--mastilo-prigusen);
+}
+
+.tabela .tabela__akcije {
+    text-align: left;
+    white-space: nowrap;
+    width: 1%;
+}
+
+/* Radnje su namerno tekstualne — dugmad u svakom redu bi se takmičila
+   sa glavnim dugmetom u zaglavlju stranice. */
+.radnja {
+    font-family: var(--slog-podaci);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mastilo-blago);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+
+.radnja:hover {
+    color: var(--fluo);
+    border-bottom-color: var(--fluo);
+}
+
+.radnja--opasna {
+    color: var(--mastilo-prigusen);
+}
+
+.radnja-forma {
+    display: inline;
+    margin-left: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   13. Oznake
+   -------------------------------------------------------------------------- */
+.oznaka {
+    display: inline-block;
+    font-family: var(--slog-podaci);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border: 1px solid var(--linija-jaca);
+    color: var(--mastilo-blago);
+    white-space: nowrap;
+}
+
+.oznaka--istaknuta {
+    border-color: var(--fluo);
+    color: var(--fluo);
+}
+
+.oznaka--akva {
+    border-color: var(--akva);
+    color: var(--akva);
+}
+
+.oznaka--zlato {
+    border-color: var(--zlato);
+    color: #a0710f;
+}
+
+/* --------------------------------------------------------------------------
+   14. Forme
+   -------------------------------------------------------------------------- */
+.forma {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 26px;
+    max-width: 880px;
+    padding: 30px;
+    border: 1px solid var(--linija-jaca);
+    background-color: var(--papir-beli);
+}
+
+/* Poruka o prekršenom poslovnom pravilu ide preko cele širine forme. */
+.forma > .poruka {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+.polje {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.polje--siroko {
+    grid-column: 1 / -1;
+}
+
+.polje__oznaka {
+    font-family: var(--slog-podaci);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mastilo-prigusen);
+    margin-bottom: 8px;
+}
+
+.polje__unos {
+    font-family: var(--slog-tekst);
+    font-size: 15px;
+    color: var(--mastilo);
+    background-color: var(--papir);
+    border: 1px solid var(--linija-jaca);
+    border-radius: var(--radijus);
+    padding: 10px 12px;
+    width: 100%;
+    transition: border-color 0.15s ease;
+}
+
+.polje__unos:hover {
+    border-color: var(--mastilo-prigusen);
+}
+
+.polje__unos:focus {
+    border-color: var(--mastilo);
+}
+
+.polje__unos--tekst {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.polje__unos--greska {
+    border-color: var(--fluo);
+    background-color: rgba(255, 46, 108, 0.06);
+}
+
+.polje__prekidac {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    padding: 10px 0;
+}
+
+.polje__vrednost {
+    font-family: var(--slog-podaci);
+    font-size: 14px;
+    margin: 0;
+}
+
+.polje__pomoc {
+    font-family: var(--slog-podaci);
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--mastilo-prigusen);
+    margin: 7px 0 0;
+}
+
+.polje__greska {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fluo);
+    margin: 7px 0 0;
+}
+
+.forma__radnje {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding-top: 22px;
+    border-top: 1px solid var(--linija);
+}
+
+/* --------------------------------------------------------------------------
+   15. Responzivnost
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
     .ljuska {
@@ -503,6 +783,20 @@ a:hover {
 }
 
 @media (max-width: 640px) {
+    .forma {
+        grid-template-columns: 1fr;
+        padding: 22px 18px;
+    }
+
+    .tabela th,
+    .tabela td {
+        padding: 10px 12px;
+    }
+
+    .tabela__opis {
+        max-width: 180px;
+    }
+
     .redosled__stavka {
         grid-template-columns: 72px 1fr;
         row-gap: 4px;

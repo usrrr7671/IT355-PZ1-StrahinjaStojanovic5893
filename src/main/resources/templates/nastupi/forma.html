@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Nastup', 'nastupi', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje">
+        <p class="zaglavlje__nadnaslov"
+           th:text="${nastup.id == null} ? 'Novi termin' : 'Izmena termina'">Novi termin</p>
+        <h1 class="zaglavlje__naslov"
+            th:text="${nastup.id == null} ? 'Zakazivanje nastupa' : 'Izmena nastupa'">Zakazivanje nastupa</h1>
+        <p class="zaglavlje__opis">
+            Bina u istom terminu može imati samo jedan nastup, a isti bend ne može
+            u isto vreme svirati na dve bine. Termin mora pasti u dane festivala.
+        </p>
+    </header>
+
+    <form class="forma" method="post" th:action="@{/nastupi}" th:object="${nastup}" novalidate>
+
+        <div th:replace="~{fragmenti/polja :: opsteGreske}"></div>
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="polje">
+            <label class="polje__oznaka" for="bendId">Bend</label>
+            <select class="polje__unos" id="bendId" th:field="*{bendId}"
+                    th:classappend="${#fields.hasErrors('bendId')} ? 'polje__unos--greska'">
+                <option value="">— izaberite bend —</option>
+                <option th:each="bend : ${sviBendovi}"
+                        th:value="${bend.id}"
+                        th:text="|${bend.naziv} · ${bend.zanr.naziv}|">Severni Vetar · Rok</option>
+            </select>
+            <p class="polje__greska" th:if="${#fields.hasErrors('bendId')}" th:errors="*{bendId}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="binaId">Bina</label>
+            <select class="polje__unos" id="binaId" th:field="*{binaId}"
+                    th:classappend="${#fields.hasErrors('binaId')} ? 'polje__unos--greska'">
+                <option value="">— izaberite binu —</option>
+                <option th:each="bina : ${sveBine}"
+                        th:value="${bina.id}"
+                        th:text="|${bina.naziv} · ${bina.lokacija}|">Glavna bina · Centralni plato</option>
+            </select>
+            <p class="polje__greska" th:if="${#fields.hasErrors('binaId')}" th:errors="*{binaId}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="pocetak">Početak</label>
+            <input class="polje__unos" type="datetime-local" id="pocetak" th:field="*{pocetak}"
+                   th:min="|${festival.pocetak}T00:00|" th:max="|${festival.kraj}T23:59|"
+                   th:classappend="${#fields.hasErrors('pocetak')} ? 'polje__unos--greska'">
+            <p class="polje__pomoc"
+               th:text="|Festival traje od ${festival.pocetak} do ${festival.kraj}.|">Festival traje …</p>
+            <p class="polje__greska" th:if="${#fields.hasErrors('pocetak')}" th:errors="*{pocetak}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="trajanjeMinuta">Trajanje (minuta)</label>
+            <input class="polje__unos" type="number" id="trajanjeMinuta" min="15" max="300" step="5"
+                   th:field="*{trajanjeMinuta}"
+                   th:classappend="${#fields.hasErrors('trajanjeMinuta')} ? 'polje__unos--greska'">
+            <p class="polje__greska" th:if="${#fields.hasErrors('trajanjeMinuta')}"
+               th:errors="*{trajanjeMinuta}">Greška</p>
+        </div>
+
+        <div class="polje polje--siroko">
+            <label class="polje__oznaka" for="napomena">Napomena</label>
+            <input class="polje__unos" type="text" id="napomena" th:field="*{napomena}"
+                   th:classappend="${#fields.hasErrors('napomena')} ? 'polje__unos--greska'">
+            <p class="polje__pomoc">Na primer: dužina tonske probe ili posebni zahtevi izvođača.</p>
+            <p class="polje__greska" th:if="${#fields.hasErrors('napomena')}" th:errors="*{napomena}">Greška</p>
+        </div>
+
+        <div class="forma__radnje">
+            <button class="dugme" type="submit">Sačuvaj</button>
+            <a class="dugme dugme--sporedno" th:href="@{/nastupi}">Odustani</a>
+        </div>
+
+    </form>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Bina', 'bine', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje">
+        <p class="zaglavlje__nadnaslov"
+           th:text="${bina.id == null} ? 'Nova pozornica' : 'Izmena pozornice'">Nova pozornica</p>
+        <h1 class="zaglavlje__naslov"
+            th:text="${bina.id == null} ? 'Nova bina' : ${bina.naziv}">Nova bina</h1>
+    </header>
+
+    <form class="forma" method="post" th:action="@{/bine}" th:object="${bina}" novalidate>
+
+        <div th:replace="~{fragmenti/polja :: opsteGreske}"></div>
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="polje">
+            <label class="polje__oznaka" for="naziv">Naziv bine</label>
+            <input class="polje__unos" type="text" id="naziv" th:field="*{naziv}"
+                   th:classappend="${#fields.hasErrors('naziv')} ? 'polje__unos--greska'">
+            <p class="polje__greska" th:if="${#fields.hasErrors('naziv')}" th:errors="*{naziv}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="lokacija">Lokacija</label>
+            <input class="polje__unos" type="text" id="lokacija" th:field="*{lokacija}"
+                   th:classappend="${#fields.hasErrors('lokacija')} ? 'polje__unos--greska'">
+            <p class="polje__greska" th:if="${#fields.hasErrors('lokacija')}" th:errors="*{lokacija}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="kapacitet">Kapacitet publike</label>
+            <input class="polje__unos" type="number" id="kapacitet" min="50" max="100000" step="10"
+                   th:field="*{kapacitet}"
+                   th:classappend="${#fields.hasErrors('kapacitet')} ? 'polje__unos--greska'">
+            <p class="polje__pomoc">Najviše ljudi koje bina sme da primi.</p>
+            <p class="polje__greska" th:if="${#fields.hasErrors('kapacitet')}" th:errors="*{kapacitet}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <span class="polje__oznaka">Natkrivenost</span>
+            <label class="polje__prekidac">
+                <input type="checkbox" th:field="*{natkrivena}">
+                <span>Bina je natkrivena</span>
+            </label>
+            <p class="polje__pomoc">Natkrivene bine rade i po kiši, pa se na njih prvo premeštaju nastupi.</p>
+        </div>
+
+        <div class="forma__radnje">
+            <button class="dugme" type="submit">Sačuvaj</button>
+            <a class="dugme dugme--sporedno" th:href="@{/bine}">Odustani</a>
+        </div>
+
+    </form>
+
+</div>
+</body>
+</html>

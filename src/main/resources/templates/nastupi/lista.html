@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Nastupi', 'nastupi', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje zaglavlje__red">
+        <div>
+            <p class="zaglavlje__nadnaslov">Ko svira, gde i kada</p>
+            <h1 class="zaglavlje__naslov">Nastupi</h1>
+        </div>
+        <a class="dugme" th:href="@{/nastupi/novi}">Zakaži nastup</a>
+    </header>
+
+    <div class="tabela-okvir" th:if="${!nastupi.isEmpty()}">
+        <table class="tabela">
+            <thead>
+            <tr>
+                <th>Dan</th>
+                <th>Termin</th>
+                <th>Bend</th>
+                <th>Bina</th>
+                <th class="tabela__broj">Trajanje</th>
+                <th>Napomena</th>
+                <th class="tabela__akcije">Radnje</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="nastup : ${nastupi}">
+                <td th:text="${#temporals.format(nastup.pocetak, 'EEEE, d. MMMM')}">petak, 4. septembar</td>
+                <td class="tabela__vreme"
+                    th:text="|${#temporals.format(nastup.pocetak, 'HH:mm')}–${#temporals.format(nastup.kraj, 'HH:mm')}|">
+                    20:00–21:30
+                </td>
+                <td class="tabela__glavno" th:text="${nastup.bend}">Severni Vetar</td>
+                <td th:text="${nastup.bina}">Glavna bina</td>
+                <td class="tabela__broj" th:text="|${nastup.trajanjeMinuta} min|">90 min</td>
+                <td class="tabela__opis" th:text="${nastup.napomena}">Napomena.</td>
+                <td class="tabela__akcije">
+                    <a class="radnja" th:href="@{/nastupi/{id}/izmena(id=${nastup.nastupId})}">Izmeni</a>
+                    <form class="radnja-forma" method="post"
+                          th:action="@{/nastupi/{id}/brisanje(id=${nastup.nastupId})}"
+                          onsubmit="return confirm('Otkazati ovaj nastup?');">
+                        <button class="radnja radnja--opasna" type="submit">Otkaži</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="prazno" th:if="${nastupi.isEmpty()}">
+        <p class="prazno__poruka">Raspored je još prazan.</p>
+        <a class="dugme" th:href="@{/nastupi/novi}">Zakaži prvi nastup</a>
+    </div>
+
+</div>
+</body>
+</html>

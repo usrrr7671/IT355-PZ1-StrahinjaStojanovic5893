@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!--
+  Delovi formi koji se ponavljaju na svim stranicama.
+
+  Fragmenti se pozivaju unutar forme koja ima th:object, jer koriste #fields,
+  koji radi nad trenutno vezanim objektom.
+-->
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Greške koje se ne odnose ni na jedno pojedinačno polje, nego na zapis u celini
+     (na primer: bina je u tom terminu zauzeta). -->
+<div th:fragment="opsteGreske" class="poruka poruka--greska" th:if="${#fields.hasGlobalErrors()}">
+    <span th:each="greska : ${#fields.globalErrors()}" th:text="${greska}">Poruka o grešci.</span>
+</div>
+
+</body>
+</html>

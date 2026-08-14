@@ -67,6 +67,12 @@
     </nav>
 
     <main class="sadrzaj">
+
+        <!-- Poruke o ishodu prethodne radnje stižu kroz preusmerenje, pa se ispisuju
+             na jednom mestu za sve stranice. -->
+        <p class="poruka poruka--uspeh" th:if="${poruka}" th:text="${poruka}"></p>
+        <p class="poruka poruka--greska" th:if="${greska}" th:text="${greska}"></p>
+
         <th:block th:replace="${sadrzaj}"></th:block>
     </main>
 

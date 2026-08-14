@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Bine', 'bine', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje zaglavlje__red">
+        <div>
+            <p class="zaglavlje__nadnaslov">Pozornice festivala</p>
+            <h1 class="zaglavlje__naslov">Bine</h1>
+        </div>
+        <a class="dugme" th:href="@{/bine/nova}">Dodaj binu</a>
+    </header>
+
+    <div class="tabela-okvir" th:if="${!bine.isEmpty()}">
+        <table class="tabela">
+            <thead>
+            <tr>
+                <th>Bina</th>
+                <th>Lokacija</th>
+                <th class="tabela__broj">Kapacitet</th>
+                <th>Natkrivenost</th>
+                <th class="tabela__akcije">Radnje</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="bina : ${bine}">
+                <td class="tabela__glavno" th:text="${bina.naziv}">Glavna bina</td>
+                <td th:text="${bina.lokacija}">Centralni plato</td>
+                <td class="tabela__broj"
+                    th:text="${#numbers.formatDecimal(bina.kapacitet, 1, 'POINT', 0, 'NONE')}">15.000</td>
+                <td>
+                    <span class="oznaka" th:classappend="${bina.natkrivena} ? 'oznaka--akva'"
+                          th:text="${bina.natkrivena} ? 'Natkrivena' : 'Otvorena'">Otvorena</span>
+                </td>
+                <td class="tabela__akcije">
+                    <a class="radnja" th:href="@{/bine/{id}/izmena(id=${bina.id})}">Izmeni</a>
+                    <form class="radnja-forma" method="post"
+                          th:action="@{/bine/{id}/brisanje(id=${bina.id})}"
+                          onsubmit="return confirm('Obrisati ovu binu?');">
+                        <button class="radnja radnja--opasna" type="submit">Obriši</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="prazno" th:if="${bine.isEmpty()}">
+        <p class="prazno__poruka">Nijedna bina još nije upisana.</p>
+        <a class="dugme" th:href="@{/bine/nova}">Dodaj prvu binu</a>
+    </div>
+
+</div>
+</body>
+</html>

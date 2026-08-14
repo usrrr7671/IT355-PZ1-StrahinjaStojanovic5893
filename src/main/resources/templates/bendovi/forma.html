@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmenti/layout :: osnova('Bend', 'bendovi', ~{:: #telo})}">
+<body>
+<div id="telo">
+
+    <header class="zaglavlje">
+        <p class="zaglavlje__nadnaslov"
+           th:text="${bend.id == null} ? 'Nova prijava' : 'Izmena prijave'">Nova prijava</p>
+        <h1 class="zaglavlje__naslov"
+            th:text="${bend.id == null} ? 'Prijava benda' : ${bend.naziv}">Prijava benda</h1>
+    </header>
+
+    <!-- Ista forma služi i za unos i za izmenu; postojeći bend se prepoznaje po
+         skrivenom polju sa oznakom, pa kontroler ne mora da ima dve adrese. -->
+    <form class="forma" method="post" th:action="@{/bendovi}" th:object="${bend}" novalidate>
+
+        <div th:replace="~{fragmenti/polja :: opsteGreske}"></div>
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="polje">
+            <label class="polje__oznaka" for="naziv">Naziv benda</label>
+            <input class="polje__unos" type="text" id="naziv" th:field="*{naziv}"
+                   th:classappend="${#fields.hasErrors('naziv')} ? 'polje__unos--greska'">
+            <p class="polje__greska" th:if="${#fields.hasErrors('naziv')}" th:errors="*{naziv}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="zanr">Žanr</label>
+            <select class="polje__unos" id="zanr" th:field="*{zanr}"
+                    th:classappend="${#fields.hasErrors('zanr')} ? 'polje__unos--greska'">
+                <option value="">— izaberite žanr —</option>
+                <option th:each="mogucnost : ${zanrovi}"
+                        th:value="${mogucnost}" th:text="${mogucnost.naziv}">Rok</option>
+            </select>
+            <p class="polje__greska" th:if="${#fields.hasErrors('zanr')}" th:errors="*{zanr}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="zemljaPorekla">Zemlja porekla</label>
+            <input class="polje__unos" type="text" id="zemljaPorekla" th:field="*{zemljaPorekla}"
+                   th:classappend="${#fields.hasErrors('zemljaPorekla')} ? 'polje__unos--greska'">
+            <p class="polje__greska" th:if="${#fields.hasErrors('zemljaPorekla')}"
+               th:errors="*{zemljaPorekla}">Greška</p>
+        </div>
+
+        <div class="polje">
+            <label class="polje__oznaka" for="brojClanova">Broj članova</label>
+            <input class="polje__unos" type="number" id="brojClanova" min="1" max="30"
+                   th:field="*{brojClanova}"
+                   th:classappend="${#fields.hasErrors('brojClanova')} ? 'polje__unos--greska'">
+            <p class="polje__greska" th:if="${#fields.hasErrors('brojClanova')}"
+               th:errors="*{brojClanova}">Greška</p>
+        </div>
+
+        <div class="polje polje--siroko">
+            <label class="polje__oznaka" for="opis">Opis</label>
+            <textarea class="polje__unos polje__unos--tekst" id="opis" rows="4" th:field="*{opis}"
+                      th:classappend="${#fields.hasErrors('opis')} ? 'polje__unos--greska'"></textarea>
+            <p class="polje__pomoc">Kratak opis koji ide uz najavu nastupa. Najviše 500 karaktera.</p>
+            <p class="polje__greska" th:if="${#fields.hasErrors('opis')}" th:errors="*{opis}">Greška</p>
+        </div>
+
+        <div class="forma__radnje">
+            <button class="dugme" type="submit">Sačuvaj</button>
+            <a class="dugme dugme--sporedno" th:href="@{/bendovi}">Odustani</a>
+        </div>
+
+    </form>
+
+</div>
+</body>
+</html>
