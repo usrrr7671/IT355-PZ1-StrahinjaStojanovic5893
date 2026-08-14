@@ -34,17 +34,20 @@ public class PregledService {
     private final NastupRepozitorijum nastupi;
     private final KartaRepozitorijum karte;
     private final SponzorRepozitorijum sponzori;
+    private final NastupService nastupService;
 
     public PregledService(BendRepozitorijum bendovi,
                           BinaRepozitorijum bine,
                           NastupRepozitorijum nastupi,
                           KartaRepozitorijum karte,
-                          SponzorRepozitorijum sponzori) {
+                          SponzorRepozitorijum sponzori,
+                          NastupService nastupService) {
         this.bendovi = bendovi;
         this.bine = bine;
         this.nastupi = nastupi;
         this.karte = karte;
         this.sponzori = sponzori;
+        this.nastupService = nastupService;
     }
 
     /**
@@ -73,33 +76,9 @@ public class PregledService {
         Map<LocalDate, List<NastupNaRasporedu>> raspored = new LinkedHashMap<>();
         for (Nastup nastup : nastupi.nadjiSveHronoloski()) {
             LocalDate dan = nastup.getPocetak().toLocalDate();
-            raspored.computeIfAbsent(dan, kljuc -> new ArrayList<>()).add(uPrikaz(nastup));
+            raspored.computeIfAbsent(dan, kljuc -> new ArrayList<>()).add(nastupService.uPrikaz(nastup));
         }
         return raspored;
-    }
-
-    /**
-     * Pretvara nastup u zapis za prikaz, dodajući nazive benda i bine.
-     *
-     * @param nastup nastup iz skladišta
-     * @return red rasporeda spreman za ispis
-     */
-    private NastupNaRasporedu uPrikaz(Nastup nastup) {
-        String nazivBenda = bendovi.nadjiPoId(nastup.getBendId())
-                .map(bend -> bend.getNaziv())
-                .orElse("Bend je uklonjen");
-        String nazivBine = bine.nadjiPoId(nastup.getBinaId())
-                .map(bina -> bina.getNaziv())
-                .orElse("Bina je uklonjena");
-
-        return new NastupNaRasporedu(
-                nastup.getId(),
-                nazivBenda,
-                nazivBine,
-                nastup.getPocetak(),
-                nastup.getKraj(),
-                nastup.getTrajanjeMinuta(),
-                nastup.getNapomena());
     }
 
     private BigDecimal prihodOdKarata() {
