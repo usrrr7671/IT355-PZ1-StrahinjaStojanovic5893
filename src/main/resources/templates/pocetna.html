@@ -6,12 +6,12 @@
 
     <header class="zaglavlje">
         <p class="zaglavlje__nadnaslov"
-           th:text="|${#temporals.format(festival.pocetak, 'd.')}–${#temporals.format(festival.kraj, 'd. MMMM yyyy.')} · ${statistika.bina} bine · ${statistika.bendova} bendova|">
-            4–6. septembar 2026.
+           th:text="|${#temporals.format(festival.pocetak, 'd.')}-${#temporals.format(festival.kraj, 'd. MMMM yyyy.')}, ${statistika.bina} bine, ${statistika.bendova} bendova|">
+            4-6. septembar 2026.
         </p>
         <h1 class="zaglavlje__naslov" th:text="${festival.naziv}">Ritam Grada</h1>
         <p class="zaglavlje__opis">
-            Odavde se vodi ceo festival — prijave bendova, bine, raspored nastupa,
+            Odavde se vodi ceo festival - prijave bendova, bine, raspored nastupa,
             prodaja karata i sponzorski paketi.
         </p>
     </header>

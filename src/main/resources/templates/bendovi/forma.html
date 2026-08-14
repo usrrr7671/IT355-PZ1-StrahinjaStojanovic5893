@@ -11,8 +11,7 @@
             th:text="${bend.id == null} ? 'Prijava benda' : ${bend.naziv}">Prijava benda</h1>
     </header>
 
-    <!-- Ista forma služi i za unos i za izmenu; postojeći bend se prepoznaje po
-         skrivenom polju sa oznakom, pa kontroler ne mora da ima dve adrese. -->
+    <!-- Ista forma sluzi i za unos i za izmenu. -->
     <form class="forma" method="post" th:action="@{/bendovi}" th:object="${bend}" novalidate>
 
         <div th:replace="~{fragmenti/polja :: opsteGreske}"></div>
@@ -30,7 +29,7 @@
             <label class="polje__oznaka" for="zanr">Žanr</label>
             <select class="polje__unos" id="zanr" th:field="*{zanr}"
                     th:classappend="${#fields.hasErrors('zanr')} ? 'polje__unos--greska'">
-                <option value="">— izaberite žanr —</option>
+                <option value="">-- izaberite žanr --</option>
                 <option th:each="mogucnost : ${zanrovi}"
                         th:value="${mogucnost}" th:text="${mogucnost.naziv}">Rok</option>
             </select>

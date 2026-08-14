@@ -1,10 +1,8 @@
 /* ==========================================================================
-   Ritam Grada — stilovi aplikacije
+   Ritam Grada - stilovi aplikacije
 
-   Vizuelni pravac: štampani produkcijski list festivala. Boje su preuzete iz
-   rizograf štampe koncertnih plakata — dve boje mastila (indigo i fluorescentna
-   ružičasta) plus boja papira. Odatle i tanke linije, pravi uglovi i monospace
-   slog za vremena i brojeve, kao na pravom rasporedu nastupa.
+   Ideja: izgled kao odstampan plakat festivala. Dve boje mastila (indigo i
+   ruzicasta) plus boja papira, tanke linije i monospace slog za vremena i brojeve.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -69,7 +67,7 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   3. Raspored stranice — bočna traka i sadržaj
+   3. Raspored stranice: bocna traka i sadrzaj
    -------------------------------------------------------------------------- */
 .ljuska {
     display: flex;
@@ -154,20 +152,6 @@ a:hover {
     color: var(--fluo);
 }
 
-.traka__podnozje {
-    padding: 18px 24px 22px;
-    border-top: 1px solid rgba(242, 240, 233, 0.16);
-    font-family: var(--slog-podaci);
-    font-size: 11px;
-    line-height: 1.7;
-    letter-spacing: 0.04em;
-    color: rgba(242, 240, 233, 0.5);
-}
-
-.traka__podnozje p {
-    margin: 0;
-}
-
 .sadrzaj {
     flex: 1;
     min-width: 0;
@@ -191,8 +175,7 @@ a:hover {
     margin: 0 0 12px;
 }
 
-/* Naslov je odštampan sa blagim pomerajem u drugoj boji mastila —
-   isti efekat kao kada se boje na plakatu ne poklope savršeno. */
+/* Senka u drugoj boji, kao kada se boje na plakatu ne poklope. */
 .zaglavlje__naslov {
     font-family: var(--slog-naslov);
     font-size: clamp(34px, 5vw, 54px);
@@ -218,7 +201,7 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   5. Produkcijski list — brojevi u zaglavlju
+   5. Brojevi u zaglavlju
    -------------------------------------------------------------------------- */
 .list {
     display: grid;
@@ -485,7 +468,7 @@ a:hover {
    12. Tabele
    -------------------------------------------------------------------------- */
 
-/* Okvir preuzima ivicu i klizanje, pa uska tabela na telefonu ne razvlači stranicu. */
+/* Klizanje je na okviru da siroka tabela ne razvlaci stranicu. */
 .tabela-okvir {
     border: 1px solid var(--linija-jaca);
     background-color: var(--papir-beli);
@@ -533,8 +516,7 @@ a:hover {
     text-transform: uppercase;
 }
 
-/* Zaglavlje kolone piše se istom stranom kao i vrednosti ispod njega — zato je
-   selektor napisan tako da važi i za <th> i za <td>. */
+/* Selektor mora da vazi i za th i za td da bi zaglavlje bilo poravnato sa vrednostima. */
 .tabela .tabela__broj {
     font-family: var(--slog-podaci);
     text-align: right;
@@ -570,8 +552,7 @@ a:hover {
     width: 1%;
 }
 
-/* Radnje su namerno tekstualne — dugmad u svakom redu bi se takmičila
-   sa glavnim dugmetom u zaglavlju stranice. */
+/* Radnje u redovima su tekstualne, da ne odvlace paznju od glavnog dugmeta. */
 .radnja {
     font-family: var(--slog-podaci);
     font-size: 11px;
@@ -643,7 +624,7 @@ a:hover {
     background-color: var(--papir-beli);
 }
 
-/* Poruka o prekršenom poslovnom pravilu ide preko cele širine forme. */
+/* Poruka o gresci ide preko cele sirine forme. */
 .forma > .poruka {
     grid-column: 1 / -1;
     margin-bottom: 0;
@@ -741,8 +722,7 @@ a:hover {
    15. Filteri
    -------------------------------------------------------------------------- */
 
-/* Filteri su obične veze, bez skripte — izabrana vrednost stoji u adresi,
-   pa se suženi spisak može poslati linkom ili sačuvati u obeleživačima. */
+/* Filteri su obicne veze, bez skripte. */
 .filteri {
     display: flex;
     flex-wrap: wrap;
@@ -795,7 +775,7 @@ a:hover {
    16. Raspored po danima
    -------------------------------------------------------------------------- */
 
-/* Dan stoji sa strane kao na štampanom plakatu, a satnica teče pored njega. */
+/* Dan stoji u levoj koloni, satnica pored njega. */
 .plan {
     display: grid;
     grid-template-columns: 210px 1fr;
@@ -925,15 +905,11 @@ a:hover {
         display: none;
     }
 
-    .traka__podnozje {
-        display: none;
-    }
-
     .sadrzaj {
         padding: 28px 20px 56px;
     }
 
-    /* Dan se sa bočne kolone premešta u traku iznad satnice. */
+    /* Na uzem ekranu dan ide iznad satnice. */
     .plan {
         grid-template-columns: 1fr;
     }

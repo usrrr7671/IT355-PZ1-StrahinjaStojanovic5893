@@ -11,17 +11,11 @@ import java.util.concurrent.atomic.AtomicLong;
 /**
  * Osnovna implementacija repozitorijuma koja podatke drži u memoriji.
  *
- * <p>Klase koje je nasleđuju označene su sa {@code @ApplicationScope}, što znači da
- * postoji tačno jedan primerak svake od njih za ceo životni vek aplikacije i da je
- * deljen između svih korisnika i svih sesija. Zbog toga se za skladište koristi
- * {@link ConcurrentHashMap}, a za generisanje identifikatora {@link AtomicLong} —
- * oba su bezbedna za istovremeni pristup iz više niti, što je u web aplikaciji
- * uobičajena situacija.</p>
- *
  * @param <T> tip modela kojim repozitorijum upravlja
  */
 public abstract class ApstraktniMemorijskiRepozitorijum<T> implements Repozitorijum<T> {
 
+    // Skladiste je zajednicko za celu aplikaciju, pa mora da podnese pristup iz vise niti.
     private final Map<Long, T> skladiste = new ConcurrentHashMap<>();
     private final AtomicLong brojac = new AtomicLong(0);
 

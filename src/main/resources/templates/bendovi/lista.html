@@ -12,8 +12,7 @@
         <a class="dugme" th:href="@{/bendovi/novi}">Prijavi bend</a>
     </header>
 
-    <!-- Izbor žanra je obična GET veza, pa se suženi spisak vidi u adresi i može
-         se poslati linkom. Izdvajanje radi servis, ovde se samo bira. -->
+    <!-- Izabrani zanr ide kao parametar u adresi. -->
     <nav class="filteri">
         <span class="filteri__oznaka">Žanr</span>
         <a class="filter" th:href="@{/bendovi}"

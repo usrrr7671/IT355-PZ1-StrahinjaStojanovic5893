@@ -1,7 +1,7 @@
 package com.it355.festival.service;
 
 /**
- * Sitna pomoć servisima pri sređivanju teksta unetog kroz formu.
+ * Sređivanje teksta unetog kroz formu.
  */
 final class Tekst {
 
@@ -9,8 +9,7 @@ final class Tekst {
     }
 
     /**
-     * Uklanja suvišne razmake sa krajeva unosa, a prazan unos svodi na {@code null}
-     * kako se u skladištu ne bi našle vrednosti koje izgledaju popunjeno, a nisu.
+     * Uklanja razmake sa krajeva unosa, a prazan unos svodi na {@code null}.
      *
      * @param tekst uneta vrednost
      * @return sređena vrednost ili {@code null}

@@ -7,9 +7,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 /**
  * Kontroler početne stranice.
- *
- * <p>Kontroler ne sadrži poslovnu logiku — samo traži od servisnog sloja pripremljene
- * podatke, stavlja ih u model i bira šablon koji će ih prikazati.</p>
  */
 @Controller
 public class PocetnaController {

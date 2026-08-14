@@ -25,10 +25,10 @@
             <label class="polje__oznaka" for="bendId">Bend</label>
             <select class="polje__unos" id="bendId" th:field="*{bendId}"
                     th:classappend="${#fields.hasErrors('bendId')} ? 'polje__unos--greska'">
-                <option value="">— izaberite bend —</option>
+                <option value="">-- izaberite bend --</option>
                 <option th:each="bend : ${sviBendovi}"
                         th:value="${bend.id}"
-                        th:text="|${bend.naziv} · ${bend.zanr.naziv}|">Severni Vetar · Rok</option>
+                        th:text="|${bend.naziv}, ${bend.zanr.naziv}|">Severni Vetar, Rok</option>
             </select>
             <p class="polje__greska" th:if="${#fields.hasErrors('bendId')}" th:errors="*{bendId}">Greška</p>
         </div>
@@ -37,10 +37,10 @@
             <label class="polje__oznaka" for="binaId">Bina</label>
             <select class="polje__unos" id="binaId" th:field="*{binaId}"
                     th:classappend="${#fields.hasErrors('binaId')} ? 'polje__unos--greska'">
-                <option value="">— izaberite binu —</option>
+                <option value="">-- izaberite binu --</option>
                 <option th:each="bina : ${sveBine}"
                         th:value="${bina.id}"
-                        th:text="|${bina.naziv} · ${bina.lokacija}|">Glavna bina · Centralni plato</option>
+                        th:text="|${bina.naziv}, ${bina.lokacija}|">Glavna bina, Centralni plato</option>
             </select>
             <p class="polje__greska" th:if="${#fields.hasErrors('binaId')}" th:errors="*{binaId}">Greška</p>
         </div>
@@ -51,7 +51,7 @@
                    th:min="|${festival.pocetak}T00:00|" th:max="|${festival.kraj}T23:59|"
                    th:classappend="${#fields.hasErrors('pocetak')} ? 'polje__unos--greska'">
             <p class="polje__pomoc"
-               th:text="|Festival traje od ${festival.pocetak} do ${festival.kraj}.|">Festival traje …</p>
+               th:text="|Festival traje od ${festival.pocetak} do ${festival.kraj}.|">Festival traje...</p>
             <p class="polje__greska" th:if="${#fields.hasErrors('pocetak')}" th:errors="*{pocetak}">Greška</p>
         </div>
 

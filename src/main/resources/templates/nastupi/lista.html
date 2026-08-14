@@ -29,8 +29,8 @@
             <tr th:each="nastup : ${nastupi}">
                 <td th:text="${#temporals.format(nastup.pocetak, 'EEEE, d. MMMM')}">petak, 4. septembar</td>
                 <td class="tabela__vreme"
-                    th:text="|${#temporals.format(nastup.pocetak, 'HH:mm')}–${#temporals.format(nastup.kraj, 'HH:mm')}|">
-                    20:00–21:30
+                    th:text="|${#temporals.format(nastup.pocetak, 'HH:mm')}-${#temporals.format(nastup.kraj, 'HH:mm')}|">
+                    20:00-21:30
                 </td>
                 <td class="tabela__glavno" th:text="${nastup.bend}">Severni Vetar</td>
                 <td th:text="${nastup.bina}">Glavna bina</td>

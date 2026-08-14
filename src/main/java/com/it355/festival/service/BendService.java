@@ -10,10 +10,6 @@ import java.util.List;
 
 /**
  * Poslovna pravila za rad sa bendovima.
- *
- * <p>Kontroler kroz ovaj servis obavlja sve četiri osnovne operacije, a servis pre
- * upisa proverava pravila koja model sam ne može da proveri jer zavise od ostalih
- * zapisa u skladištu.</p>
  */
 @Service
 public class BendService {
@@ -36,9 +32,6 @@ public class BendService {
     /**
      * Vraća bendove jednog žanra ili sve bendove.
      *
-     * <p>Izdvajanje po žanru radi servis, a ne pogled — šablon dobija gotovu listu
-     * i ostaje bez ijedne provere.</p>
-     *
      * @param zanr traženi žanr, ili {@code null} za sve žanrove
      * @return bendovi koji odgovaraju izboru, poređani po redosledu unosa
      */
@@ -58,10 +51,6 @@ public class BendService {
 
     /**
      * Upisuje nov bend ili čuva izmene postojećeg.
-     *
-     * <p>Naziv benda mora biti jedinstven, jer se bend na rasporedu prepoznaje po nazivu.
-     * Poređenje ne razlikuje velika i mala slova, pa "Crna Reka" i "crna reka" važe
-     * kao isti bend.</p>
      *
      * @param bend bend koji se čuva
      * @return sačuvani bend
@@ -84,9 +73,6 @@ public class BendService {
 
     /**
      * Briše bend, ali samo ako nije zakazan ni na jednom nastupu.
-     *
-     * <p>Brisanje benda koji je na rasporedu ostavilo bi nastupe bez izvođača, pa se
-     * takav zahtev odbija i od korisnika se traži da prvo otkaže nastupe.</p>
      *
      * @param id oznaka benda koji se briše
      * @throws ZapisNijeNadjen ako bend ne postoji

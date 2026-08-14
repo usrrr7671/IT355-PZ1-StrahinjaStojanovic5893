@@ -6,11 +6,6 @@ import java.util.Optional;
 /**
  * Zajednički ugovor svih repozitorijuma u aplikaciji.
  *
- * <p>Servisni sloj zavisi isključivo od ovog interfejsa i njegovih proširenja,
- * pa ne zna na koji način su podaci zaista uskladišteni. Zahvaljujući tome,
- * zamena application scope skladišta pravom bazom podataka ne bi zahtevala
- * nikakvu izmenu u servisima ni u kontrolerima.</p>
- *
  * @param <T> tip modela kojim repozitorijum upravlja
  */
 public interface Repozitorijum<T> {
@@ -28,9 +23,6 @@ public interface Repozitorijum<T> {
 
     /**
      * Upisuje novi zapis ili menja postojeći.
-     *
-     * <p>Ako zapis nema identifikator, dodeljuje mu se novi i zapis se dodaje.
-     * Ako identifikator postoji, postojeći zapis se zamenjuje.</p>
      *
      * @param entitet zapis koji se čuva
      * @return sačuvani zapis, sa popunjenim identifikatorom

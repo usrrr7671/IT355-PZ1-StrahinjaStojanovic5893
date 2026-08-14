@@ -37,9 +37,6 @@ public class KartaController {
     /**
      * Ispisuje prodate karte, po potrebi samo one izabranog tipa.
      *
-     * <p>Zbir po tipovima se ne sužava — on i dalje pokazuje celu prodaju, jer bi
-     * inače izbor tipa sakrio podatak sa kojim se izabrani tip poredi.</p>
-     *
      * @param tip izabrani tip karte, izostaje kada se traže sve karte
      */
     @GetMapping

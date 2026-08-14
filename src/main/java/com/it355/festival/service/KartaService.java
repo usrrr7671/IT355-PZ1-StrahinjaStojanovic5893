@@ -13,9 +13,6 @@ import java.util.List;
 
 /**
  * Poslovna pravila za prodaju ulaznica.
- *
- * <p>Ovde se, pored provera, obavlja i posao koji korisnik ne unosi ručno —
- * generisanje serijskog broja karte.</p>
  */
 @Service
 public class KartaService {
@@ -61,11 +58,6 @@ public class KartaService {
     /**
      * Evidentira prodaju nove karte ili čuva izmene postojeće.
      *
-     * <p>Novoj karti se dodeljuje serijski broj sastavljen od godine prodaje, tipa karte
-     * i njene oznake u skladištu. Pošto se oznake nikada ne ponavljaju, ni serijski broj
-     * ne može da se ponovi. Kod izmene se zatečeni serijski broj zadržava — karta je već
-     * odštampana i predata kupcu.</p>
-     *
      * @param karta karta koja se čuva
      * @return sačuvana karta
      * @throws PoslovnaGreska ako cena ili datum prodaje krše pravila prodaje
@@ -106,9 +98,6 @@ public class KartaService {
     /**
      * Sastavlja pregled prodaje po tipovima karata.
      *
-     * <p>Prikazuju se svi tipovi, i oni koji još nisu prodati, da bi se videlo
-     * šta se ne prodaje.</p>
-     *
      * @return zbirni podaci za svaki tip karte
      */
     public List<PregledTipaKarte> pregledPoTipovima() {
@@ -124,8 +113,7 @@ public class KartaService {
     }
 
     /**
-     * Cena sme da bude niža od preporučene, ali ne više nego upola — veći popust
-     * je znak greške u kucanju, a ne poslovne odluke.
+     * Cena sme da bude niza od preporucene, ali ne vise nego upola.
      */
     private void proveriCenu(Karta karta) {
         BigDecimal najmanja = karta.getTip().getPreporucenaCena().multiply(NAJMANJI_DEO_CENE);

@@ -11,10 +11,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * Kontroler stranice sa celim rasporedom festivala.
- *
- * <p>Za razliku od stranice "Nastupi", koja služi produkciji za unos i izmenu,
- * ova stranica je čitanje rasporeda — nastupi su grupisani po danima i mogu se
- * suziti na jednu binu.</p>
  */
 @Controller
 @RequestMapping("/raspored")
@@ -30,10 +26,6 @@ public class RasporedController {
 
     /**
      * Prikazuje raspored, po potrebi sužen na jednu binu.
-     *
-     * <p>Izabrana bina stiže kao parametar u adresi, pa se raspored jedne bine
-     * može poslati linkom. Za nepostojeću oznaku bine servis javlja izuzetak i
-     * korisnik dobija stranicu 404, umesto praznog rasporeda bez objašnjenja.</p>
      *
      * @param binaId oznaka izabrane bine, izostaje kada se traži ceo raspored
      */

@@ -12,12 +12,6 @@ import org.springframework.web.servlet.ModelAndView;
 
 /**
  * Prikazuje razumljivu stranicu kada zahtev ne može da se obradi.
- *
- * <p>Bez ove obrade korisnik bi, na primer posle otvaranja adrese sa oznakom
- * obrisanog zapisa, video Spring-ovu podrazumevanu stranicu greške.</p>
- *
- * <p>Metode označene sa {@code @ModelAttribute} ne pozivaju se pri obradi izuzetaka,
- * pa se zajednički podaci za zaglavlje i meni ovde dodaju ručno.</p>
  */
 @ControllerAdvice
 public class ObradaGresaka {

@@ -21,10 +21,10 @@
             <label class="polje__oznaka" for="tip">Tip karte</label>
             <select class="polje__unos" id="tip" th:field="*{tip}"
                     th:classappend="${#fields.hasErrors('tip')} ? 'polje__unos--greska'">
-                <option value="">— izaberite tip —</option>
+                <option value="">-- izaberite tip --</option>
                 <option th:each="mogucnost : ${tipoviKarata}"
                         th:value="${mogucnost}"
-                        th:text="|${mogucnost.naziv} · ${mogucnost.preporucenaCena} RSD|">Dnevna · 2500 RSD</option>
+                        th:text="|${mogucnost.naziv}, ${mogucnost.preporucenaCena} RSD|">Dnevna, 2500 RSD</option>
             </select>
             <p class="polje__greska" th:if="${#fields.hasErrors('tip')}" th:errors="*{tip}">Greška</p>
         </div>

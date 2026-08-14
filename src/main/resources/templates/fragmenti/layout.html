@@ -1,15 +1,10 @@
 <!DOCTYPE html>
-<!--
-  Zajednički okvir svih stranica.
-
-  Svaka stranica poziva fragment "osnova" i prosleđuje mu naslov, oznaku aktivne
-  stavke menija i svoj sadržaj. Time se zaglavlje, meni i podnožje pišu samo jednom.
--->
+<!-- Zajednicki okvir svih stranica. Stranica prosledjuje naslov, aktivnu stavku menija i svoj sadrzaj. -->
 <html lang="sr" xmlns:th="http://www.thymeleaf.org" th:fragment="osnova(naslov, aktivna, sadrzaj)">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="|${naslov} · ${festival.naziv}|">Ritam Grada</title>
+    <title th:text="|${naslov} - ${festival.naziv}|">Ritam Grada</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,16 +55,11 @@
             </li>
         </ul>
 
-        <div class="traka__podnozje">
-            <p>Podaci se čuvaju u application scope-u.<br>
-                Gašenjem aplikacije vraća se početni skup.</p>
-        </div>
     </nav>
 
     <main class="sadrzaj">
 
-        <!-- Poruke o ishodu prethodne radnje stižu kroz preusmerenje, pa se ispisuju
-             na jednom mestu za sve stranice. -->
+        <!-- Poruke o ishodu radnje stizu kroz preusmerenje. -->
         <p class="poruka poruka--uspeh" th:if="${poruka}" th:text="${poruka}"></p>
         <p class="poruka poruka--greska" th:if="${greska}" th:text="${greska}"></p>
 

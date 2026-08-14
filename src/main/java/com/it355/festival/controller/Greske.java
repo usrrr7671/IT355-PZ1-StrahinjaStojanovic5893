@@ -5,10 +5,6 @@ import org.springframework.validation.BindingResult;
 
 /**
  * Prenosi grešku iz servisnog sloja u rezultat provere forme.
- *
- * <p>Time se poruke o prekršenim poslovnim pravilima ispisuju na istom mestu i u
- * istom obliku kao i poruke iz anotacija u modelu, pa korisnik ne vidi razliku
- * između te dve vrste provera.</p>
  */
 final class Greske {
 

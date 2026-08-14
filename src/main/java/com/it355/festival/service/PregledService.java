@@ -21,10 +21,6 @@ import java.util.Map;
 
 /**
  * Priprema zbirni pregled festivala za početnu stranicu.
- *
- * <p>Servis spaja podatke iz više repozitorijuma i pretvara ih u oblik koji pogled
- * može direktno da ispiše. Kontroleri zato ostaju kratki, a u šablonima nema računanja
- * ni pretraživanja.</p>
  */
 @Service
 public class PregledService {
@@ -75,11 +71,6 @@ public class PregledService {
 
     /**
      * Sastavlja raspored nastupa jedne bine ili celog festivala.
-     *
-     * <p>Redosled dana i redosled nastupa unutar dana su hronološki, pa se koristi
-     * {@link LinkedHashMap} koji pamti redosled ubacivanja. Dan u kome posle
-     * izdvajanja bine ne ostane nijedan nastup uopšte se ne upisuje u mapu, pa
-     * pogled ne mora da proverava prazne dane.</p>
      *
      * @param binaId oznaka bine čiji se raspored traži, ili {@code null} za sve bine
      * @return raspored po danima, u hronološkom redosledu

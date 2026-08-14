@@ -23,10 +23,6 @@ import java.util.List;
 
 /**
  * Kontroler za zakazivanje nastupa.
- *
- * <p>Forma nudi padajuće spiskove bendova i bina, pa ovaj kontroler, pored svog,
- * koristi i servise ta dva dela aplikacije — ali samo da bi popunio spiskove,
- * dok o samom zakazivanju odlučuje {@link NastupService}.</p>
  */
 @Controller
 @RequestMapping("/nastupi")

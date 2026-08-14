@@ -5,9 +5,6 @@ import java.math.BigDecimal;
 /**
  * Zbirni brojevi o festivalu, pripremljeni za prikaz.
  *
- * <p>Ovo nije model — ne čuva se i ne menja. Reč je o podacima koje servisni sloj
- * sračuna i preda pogledu, pa je zato izdvojen u poseban paket.</p>
- *
  * @param bendova ukupan broj prijavljenih bendova
  * @param bina ukupan broj bina
  * @param nastupa ukupan broj zakazanih nastupa

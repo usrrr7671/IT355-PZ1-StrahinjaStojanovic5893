@@ -14,9 +14,6 @@ import java.util.Objects;
 
 /**
  * Prodata ulaznica za festival.
- *
- * <p>Serijski broj se ne unosi ručno — generiše ga servisni sloj prilikom prodaje,
- * na osnovu tipa karte i rednog broja.</p>
  */
 public class Karta {
 

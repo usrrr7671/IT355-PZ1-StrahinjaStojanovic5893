@@ -29,9 +29,6 @@ public class SponzorService {
     /**
      * Vraća sponzore jednog nivoa ili sve sponzore.
      *
-     * <p>Izdvajanje se radi nad već poređanom listom, pa i izdvojeni sponzori
-     * ostaju poređani po iznosu podrške.</p>
-     *
      * @param nivo traženi nivo sponzorstva, ili {@code null} za sve nivoe
      * @return sponzori koji odgovaraju izboru
      */
@@ -53,9 +50,6 @@ public class SponzorService {
 
     /**
      * Upisuje novog sponzora ili čuva izmene postojećeg.
-     *
-     * <p>Pored jedinstvenog naziva, pazi se i na to da festival ima najviše jednog
-     * generalnog pokrovitelja — taj paket je po ugovoru jedinstven.</p>
      *
      * @param sponzor sponzor koji se čuva
      * @return sačuvani sponzor
@@ -102,7 +96,7 @@ public class SponzorService {
                 .filter(postojeci -> !postojeci.getId().equals(sponzor.getId()))
                 .findFirst()
                 .ifPresent(postojeci -> {
-                    throw new PoslovnaGreska("nivo", "Generalni pokrovitelj je već ugovoren — \""
+                    throw new PoslovnaGreska("nivo", "Generalni pokrovitelj je već ugovoren: \""
                             + postojeci.getNaziv() + "\". Izaberite drugi nivo.");
                 });
     }

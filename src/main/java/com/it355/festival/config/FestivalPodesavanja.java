@@ -7,9 +7,6 @@ import java.time.LocalDate;
 
 /**
  * Podešavanja festivala učitana iz {@code application.properties}.
- *
- * <p>Naziv festivala i datumi njegovog trajanja nisu podaci koje korisnik menja
- * kroz aplikaciju, pa se drže u konfiguraciji, a ne u modelu.</p>
  */
 @Component
 @ConfigurationProperties(prefix = "festival")

@@ -10,14 +10,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 /**
- * Nastup je centralni model aplikacije — povezuje bend, binu i termin.
- *
- * <p>Veze ka bendu i bini čuvaju se preko identifikatora ({@code bendId}, {@code binaId}),
- * a ne preko ugnežđenih objekata. Time model ostaje jednostavan, a spajanje podataka
- * radi servisni sloj, koji jedini zna kako se do benda i bine dolazi.</p>
- *
- * <p>Provera da li se dva nastupa preklapaju u vremenu takođe je poslovno pravilo
- * i nalazi se u servisnom sloju; ovde postoji samo izvedeni podatak o kraju nastupa.</p>
+ * Nastup povezuje bend, binu i termin.
  */
 public class Nastup {
 

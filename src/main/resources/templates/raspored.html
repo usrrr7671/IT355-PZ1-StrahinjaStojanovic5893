@@ -6,8 +6,8 @@
 
     <header class="zaglavlje">
         <p class="zaglavlje__nadnaslov"
-           th:text="|${#temporals.format(festival.pocetak, 'd.')}–${#temporals.format(festival.kraj, 'd. MMMM yyyy.')}|">
-            4–6. septembar 2026.
+           th:text="|${#temporals.format(festival.pocetak, 'd.')}-${#temporals.format(festival.kraj, 'd. MMMM yyyy.')}|">
+            4-6. septembar 2026.
         </p>
         <h1 class="zaglavlje__naslov">Raspored</h1>
         <p class="zaglavlje__opis"
@@ -18,8 +18,7 @@
         </p>
     </header>
 
-    <!-- Izbor bine je obična GET veza: izabrana bina ostaje u adresi, pa se raspored
-         jedne pozornice može poslati linkom. -->
+    <!-- Izabrana bina ide kao parametar u adresi. -->
     <nav class="filteri" th:if="${!bine.isEmpty()}">
         <span class="filteri__oznaka">Bina</span>
         <a class="filter" th:href="@{/raspored}"
@@ -41,8 +40,8 @@
         <ol class="plan__stavke">
             <li class="plan__stavka" th:each="nastup : ${dan.value}">
                 <span class="plan__vreme"
-                      th:text="|${#temporals.format(nastup.pocetak, 'HH:mm')}–${#temporals.format(nastup.kraj, 'HH:mm')}|">
-                    20:00–21:30
+                      th:text="|${#temporals.format(nastup.pocetak, 'HH:mm')}-${#temporals.format(nastup.kraj, 'HH:mm')}|">
+                    20:00-21:30
                 </span>
                 <span class="plan__bend" th:text="${nastup.bend}">Severni Vetar</span>
                 <span class="plan__bina" th:text="${nastup.bina}">Glavna bina</span>

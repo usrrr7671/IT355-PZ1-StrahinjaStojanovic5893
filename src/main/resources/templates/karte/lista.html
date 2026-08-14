@@ -12,7 +12,7 @@
         <a class="dugme" th:href="@{/karte/nova}">Prodaj kartu</a>
     </header>
 
-    <!-- Zbir po tipovima karata dolazi gotov iz servisa, pa se ovde samo ispisuje. -->
+    <!-- Zbir po tipovima racuna servis. -->
     <section class="list">
         <div class="list__stavka" th:each="stavka : ${pregledPoTipovima}">
             <span class="list__oznaka" th:text="${stavka.tip.naziv}">Dnevna</span>

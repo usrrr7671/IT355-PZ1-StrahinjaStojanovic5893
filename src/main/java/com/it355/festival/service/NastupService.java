@@ -16,11 +16,6 @@ import java.util.List;
 
 /**
  * Poslovna pravila za zakazivanje nastupa.
- *
- * <p>Nastup povezuje bend, binu i termin, pa se ovde nalazi i najviše pravila:
- * proverava se da li povezani zapisi uopšte postoje, da li termin pada u dane festivala
- * i da li se nastup sudara sa nekim već zakazanim. Sve te provere zavise od drugih
- * zapisa, pa im mesto nije u modelu nego u servisu.</p>
  */
 @Service
 public class NastupService {
@@ -96,10 +91,8 @@ public class NastupService {
     }
 
     /**
-     * Termin mora da počne u nekom od dana festivala.
-     *
-     * <p>Kraj se namerno ne proverava — nastup koji počne pred ponoć poslednjeg dana
-     * sme da se završi u ranim jutarnjim satima.</p>
+     * Termin mora da počne u nekom od dana festivala. Kraj se ne proverava, da bi
+     * nastup koji počne pred ponoć mogao da se završi posle nje.
      */
     private void proveriTermin(Nastup nastup) {
         if (!podesavanja.uOkviruFestivala(nastup.getPocetak().toLocalDate())) {
@@ -119,7 +112,7 @@ public class NastupService {
             String nazivBenda = bendovi.nadjiPoId(zakazan.getBendId())
                     .map(Bend::getNaziv)
                     .orElse("drugi bend");
-            throw new PoslovnaGreska("pocetak", "Bina \"" + bina.getNaziv() + "\" je zauzeta — "
+            throw new PoslovnaGreska("pocetak", "Bina \"" + bina.getNaziv() + "\" je zauzeta, "
                     + nazivBenda + " svira od " + zakazan.getPocetak().format(SAT)
                     + " do " + zakazan.getKraj().format(SAT) + ".");
         }
@@ -161,8 +154,6 @@ public class NastupService {
 
     /**
      * Pretvara nastup u zapis za prikaz, dodajući nazive benda i bine.
-     *
-     * <p>Pogled tako dobija gotov red tabele i ne mora sam da traži povezane zapise.</p>
      *
      * @param nastup nastup iz skladišta
      * @return red rasporeda spreman za ispis

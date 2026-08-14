@@ -18,10 +18,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
  * Kontroler za rad sa bendovima.
- *
- * <p>Kontroler ne odlučuje ni o čemu sam: prima zahtev, prosleđuje ga servisu i
- * bira šablon ili preusmerenje. Provera unosa iz forme radi se anotacijom
- * {@code @Valid}, a poslovna pravila proverava servis i o njima javlja izuzetkom.</p>
  */
 @Controller
 @RequestMapping("/bendovi")
@@ -46,9 +42,6 @@ public class BendController {
     /**
      * Ispisuje bendove, po potrebi samo one iz izabranog žanra.
      *
-     * <p>Izbor stiže kao parametar u adresi, pa se suženi spisak može poslati
-     * linkom i osvežiti bez gubljenja filtera.</p>
-     *
      * @param zanr izabrani žanr, izostaje kada se traže svi bendovi
      */
     @GetMapping
@@ -71,8 +64,7 @@ public class BendController {
     }
 
     /**
-     * Prima podatke iz forme, i za nov i za postojeći bend — postojeći se prepoznaje
-     * po skrivenom polju sa oznakom.
+     * Prima podatke iz forme. Postojeci bend se prepoznaje po skrivenom polju sa oznakom.
      */
     @PostMapping
     public String sacuvaj(@Valid @ModelAttribute("bend") Bend bend,

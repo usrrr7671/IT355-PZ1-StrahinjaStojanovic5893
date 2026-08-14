@@ -22,8 +22,7 @@
            th:text="${mogucnost.naziv}">Zlatni</a>
     </nav>
 
-    <!-- Servis vraća sponzore poređane po značaju paketa, pa je prvi u tabeli
-         uvek generalni pokrovitelj. -->
+    <!-- Sponzori su poredjani po znacaju paketa. -->
     <div class="tabela-okvir" th:if="${!sponzori.isEmpty()}">
         <table class="tabela">
             <thead>
@@ -52,7 +51,7 @@
                 <td>
                     <a th:if="${sponzor.sajt != null}" th:href="${sponzor.sajt}"
                        th:text="${sponzor.sajt}" target="_blank" rel="noopener">www.primer.rs</a>
-                    <span th:if="${sponzor.sajt == null}" class="tabela__prazno">—</span>
+                    <span th:if="${sponzor.sajt == null}" class="tabela__prazno">-</span>
                 </td>
                 <td class="tabela__akcije">
                     <a class="radnja" th:href="@{/sponzori/{id}/izmena(id=${sponzor.id})}">Izmeni</a>

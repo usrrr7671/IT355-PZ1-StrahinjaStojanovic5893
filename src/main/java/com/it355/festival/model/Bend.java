@@ -10,10 +10,6 @@ import java.util.Objects;
 
 /**
  * Bend koji nastupa na festivalu.
- *
- * <p>Model sadrži samo podatke i pravila validacije pojedinačnih polja.
- * Poslovna pravila (npr. da naziv benda mora biti jedinstven) nalaze se
- * u servisnom sloju, čime se sloj modela drži odvojenim od logike.</p>
  */
 public class Bend {
 

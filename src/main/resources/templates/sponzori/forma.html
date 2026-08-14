@@ -28,7 +28,7 @@
             <label class="polje__oznaka" for="nivo">Nivo sponzorstva</label>
             <select class="polje__unos" id="nivo" th:field="*{nivo}"
                     th:classappend="${#fields.hasErrors('nivo')} ? 'polje__unos--greska'">
-                <option value="">— izaberite nivo —</option>
+                <option value="">-- izaberite nivo --</option>
                 <option th:each="mogucnost : ${nivoi}"
                         th:value="${mogucnost}" th:text="${mogucnost.naziv}">Zlatni</option>
             </select>

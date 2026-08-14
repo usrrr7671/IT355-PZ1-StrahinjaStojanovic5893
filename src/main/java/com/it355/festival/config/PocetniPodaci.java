@@ -24,13 +24,6 @@ import java.time.LocalTime;
 
 /**
  * Puni application scope skladišta demonstracionim podacima pri pokretanju aplikacije.
- *
- * <p>Pošto se ne koristi baza podataka, svi podaci nestaju gašenjem aplikacije.
- * Zato se pri svakom pokretanju upisuje isti početni skup, kako aplikacija ne bi
- * bila prazna prilikom prvog otvaranja.</p>
- *
- * <p>Podaci se upisuju direktno kroz repozitorijume, namerno zaobilazeći servisni sloj —
- * reč je o poznatom, unapred proverenom skupu podataka za koji poslovne provere nisu potrebne.</p>
  */
 @Component
 public class PocetniPodaci implements ApplicationRunner {
